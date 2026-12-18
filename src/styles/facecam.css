@@ -1,0 +1,95 @@
+/* The facecam overlay, as the stream's Facecam overlay widget draws it (stream-engine:
+   examples/facecam/config/overlays/widgets/facecam.yaml): change both together. */
+.facecam {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* --lines and --width are the text's lines, and the letters in its longest: fitLines in scripts/lib/facecam.ts. */
+.facecam p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  line-height: 1.1;
+  text-align: center;
+  white-space: pre;
+}
+.meme p {
+  font-size: min(30cqh / var(--lines), 96cqw / var(--width) / 0.58);
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow:
+    0.05em 0 #000,
+    -0.05em 0 #000,
+    0 0.05em #000,
+    0 -0.05em #000,
+    0.04em 0.04em #000,
+    -0.04em 0.04em #000,
+    0.04em -0.04em #000,
+    -0.04em -0.04em #000;
+}
+.meme .top {
+  top: 2cqh;
+}
+.meme .bottom {
+  bottom: 2cqh;
+}
+/* The paper, with a hole for the camera. */
+.wanted .paper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(84 48 16 / 0.6) 100%),
+    radial-gradient(circle at 18% 86%, rgb(120 72 28 / 0.35), transparent 22%),
+    radial-gradient(circle at 84% 10%, rgb(120 72 28 / 0.3), transparent 18%), #dfc08c;
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    3% 13%,
+    97% 13%,
+    97% 80%,
+    3% 80%,
+    3% 13%
+  );
+}
+.wanted .tint {
+  position: absolute;
+  inset: 13% 3% 20%;
+  box-sizing: border-box;
+  border: 0.9cqh solid #3b2210;
+  background: rgb(140 84 30 / 0.25);
+}
+.wanted p {
+  color: #3b2210;
+}
+.wanted .title {
+  top: 0.5cqh;
+  font-size: min(11cqh, 12cqw);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.wanted .crime {
+  top: 80.8cqh;
+  font-size: min(8.5cqh / var(--lines), 94cqw / var(--width) / 0.8);
+}
+.wanted .reward {
+  bottom: 0.8cqh;
+  font-size: min(7cqh, 94cqw / var(--width) / 0.8);
+}
+
+/* Set on the widget by its Look. Anton stands in where there's no Impact, such as on a phone. */
+.facecam.meme {
+  font-family: Impact, Anton, sans-serif;
+}
+.facecam.wanted {
+  font-family: Rye, serif;
+}
+.facecam[hidden] {
+  display: none;
+}

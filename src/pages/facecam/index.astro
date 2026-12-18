@@ -1,0 +1,198 @@
+---
+import SiteBase from '../../components/SiteBase.astro';
+import { STYLES } from '../../lib/facecam';
+import '../../styles/facecam.css';
+
+const BTN =
+  'h-[34px] cursor-pointer rounded border border-neutral-600 bg-neutral-700 px-3 text-[13px] text-white enabled:hover:bg-neutral-600 disabled:cursor-default disabled:opacity-40';
+---
+
+<SiteBase>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Rye&display=swap"
+    rel="stylesheet"
+  />
+  <div class="flex w-full max-w-[1100px] flex-col gap-3">
+    <header class="card py-4">
+      <h3 class="text-2xl font-bold">Facecam overlay editor</h3>
+      <p class="mt-2 text-sm">
+        Put meme text or a wanted poster over my facecam for 15 seconds. Pick a style, type your
+        text, then copy it and paste it into chat.
+      </p>
+    </header>
+
+    <div
+      class="relative aspect-video overflow-hidden rounded-lg border border-neutral-700 bg-linear-to-br from-slate-700 to-slate-900"
+      role="group"
+      aria-label="Facecam overlay preview"
+    >
+      <svg
+        viewBox="0 0 160 90"
+        class="absolute inset-0 h-full w-full"
+        fill="#94a3b8"
+        aria-hidden="true"
+      >
+        <circle cx="80" cy="39" r="16"></circle>
+        <path d="M44 90c0-22 16-31 36-31s36 9 36 31z"></path>
+      </svg>
+      <div class="facecam meme" data-preview="meme" hidden>
+        <p class="top" data-text="top"></p>
+        <p class="bottom" data-text="bottom"></p>
+      </div>
+      <div class="facecam wanted" data-preview="wanted" hidden>
+        <div class="tint"></div>
+        <div class="paper"></div>
+        <p class="title">Wanted</p>
+        <p class="crime" data-text="crime"></p>
+        <p class="reward" data-text="reward"></p>
+      </div>
+    </div>
+
+    <section
+      class="flex flex-col gap-3 rounded-lg border border-neutral-700 bg-neutral-900 p-3 text-neutral-100"
+      aria-label="Facecam overlay settings"
+    >
+      <div class="flex flex-wrap items-center gap-3">
+        <fieldset class="flex flex-wrap gap-3">
+          <legend class="sr-only">Style</legend>
+          {STYLES.map((style) => (
+            <label class="flex h-[34px] cursor-pointer items-center rounded border border-neutral-600 bg-neutral-800 px-3 text-[13px] text-white hover:bg-neutral-700 has-checked:border-sky-400 has-checked:bg-sky-900 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sky-400">
+              <input type="radio" name="style" value={style.key} class="sr-only" />
+              {style.label}
+            </label>
+          ))}
+        </fieldset>
+        <div class="ml-auto flex flex-wrap gap-3">
+          <button id="copy-command" type="button" class={BTN}>
+            Copy !setfacecam
+          </button>
+          <button id="copy-redeem" type="button" class={BTN}>
+            Copy for redeem
+          </button>
+        </div>
+      </div>
+      {STYLES.map((style) => (
+        <div class="flex flex-wrap gap-3" data-fields={style.key} hidden>
+          {style.slots.map((slot) => (
+            <label class="flex min-w-[200px] flex-1 flex-col gap-1 text-xs leading-4 text-neutral-400">
+              {slot.required ? slot.label : `${slot.label} (optional)`}
+              <input
+                type="text"
+                data-slot={slot.key}
+                maxlength={slot.max}
+                autocomplete="off"
+                class="h-[34px] rounded border border-neutral-600 bg-neutral-800 px-2 text-[13px] text-white"
+              />
+            </label>
+          ))}
+        </div>
+      ))}
+      <p
+        id="status"
+        aria-live="polite"
+        class="min-h-[16px] font-mono text-xs leading-4 wrap-anywhere text-neutral-400"
+      ></p>
+    </section>
+  </div>
+</SiteBase>
+
+<script>
+  import {
+    argsText,
+    cleanText,
+    fitLines,
+    problemWith,
+    STYLES,
+    type Style,
+    type Texts,
+  } from '../../lib/facecam';
+
+  const all = <E extends HTMLElement>(selector: string): E[] => [
+    ...document.querySelectorAll<E>(selector),
+  ];
+  const radios = all<HTMLInputElement>('input[name="style"]');
+  const status = document.querySelector<HTMLElement>('#status');
+  const copyButtons = all<HTMLButtonElement>('#copy-command, #copy-redeem');
+
+  const inputFor = (style: Style, slot: string) =>
+    document.querySelector<HTMLInputElement>(`[data-fields="${style.key}"] [data-slot="${slot}"]`);
+
+  // ---- What's typed is the state; the address has it too, so an overlay can be shared as a link ----
+  const currentStyle = (): Style =>
+    STYLES.find((style) => radios.some((r) => r.checked && r.value === style.key)) ?? STYLES[0];
+
+  const textsOf = (style: Style): Texts =>
+    Object.fromEntries(
+      style.slots.map((slot) => [slot.key, cleanText(inputFor(style, slot.key)?.value ?? '', slot)])
+    );
+
+  const readUrl = () => {
+    const params = new URLSearchParams(location.search);
+    const chosen = STYLES.find((style) => style.key === params.get('style'));
+    radios.forEach((r) => (r.checked = r.value === (chosen ?? STYLES[0]).key));
+    STYLES.forEach((style) =>
+      style.slots.forEach((slot) => {
+        const input = inputFor(style, slot.key);
+        if (!input) return;
+        input.value = style === chosen ? cleanText(params.get(slot.key) ?? '', slot) : slot.example;
+      })
+    );
+  };
+
+  const syncUrl = (style: Style, texts: Texts) => {
+    const typed = Object.entries(texts).filter(([, text]) => text);
+    const query = new URLSearchParams([['style', style.key], ...typed]);
+    history.replaceState(null, '', `${location.pathname}?${query}${location.hash}`);
+  };
+
+  // ---- Preview ----
+  const draw = (style: Style, texts: Texts) =>
+    style.slots.forEach((slot) => {
+      const line = document.querySelector<HTMLElement>(
+        `[data-preview="${style.key}"] [data-text="${slot.key}"]`
+      );
+      if (!line) return;
+      const fitted = fitLines(texts[slot.key] ?? '', slot);
+      line.textContent = fitted.text;
+      line.style.setProperty('--lines', String(fitted.lines));
+      line.style.setProperty('--width', String(fitted.width));
+    });
+
+  const render = () => {
+    const style = currentStyle();
+    const texts = textsOf(style);
+    const problem = problemWith(style, texts);
+    all('[data-preview]').forEach((el) => (el.hidden = el.dataset.preview !== style.key));
+    all('[data-fields]').forEach((el) => (el.hidden = el.dataset.fields !== style.key));
+    draw(style, texts);
+    copyButtons.forEach((button) => (button.disabled = problem !== ''));
+    if (status) status.textContent = problem || `!setfacecam ${argsText(style, texts)}`;
+    return { style, texts };
+  };
+
+  const change = () => {
+    const { style, texts } = render();
+    syncUrl(style, texts);
+  };
+
+  // ---- Copy ----
+  const wireCopy = (id: string, textOf: (args: string) => string) => {
+    const button = document.querySelector<HTMLButtonElement>(id);
+    const label = button?.textContent ?? '';
+    button?.addEventListener('click', async () => {
+      const style = currentStyle();
+      const copied = await navigator.clipboard
+        .writeText(textOf(argsText(style, textsOf(style))))
+        .then(() => true)
+        .catch(() => false);
+      button.textContent = copied ? 'Copied!' : 'Copy failed';
+      setTimeout(() => (button.textContent = label), 1500);
+    });
+  };
+
+  wireCopy('#copy-command', (args) => `!setfacecam ${args}`);
+  wireCopy('#copy-redeem', (args) => args);
+  all('input').forEach((input) => input.addEventListener('input', change));
+  readUrl();
+  render();
+</script>

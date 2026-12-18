@@ -340,8 +340,18 @@ export const MOD_COMMANDS = [
     url: '/totk-bounties',
   },
   {
+    command: 'resetfacecam',
+    description: "Takes off what's over the facecam",
+  },
+  {
     command: 'resetpalette',
     description: 'Resets the palette back to the one set for the category',
+  },
+  {
+    command: 'setfacecam',
+    description:
+      'Free version of the Facecam Overlay redeem. Puts meme text or a wanted poster over the facecam for 15 seconds.',
+    url: '/facecam',
   },
   {
     command: 'setgame',
