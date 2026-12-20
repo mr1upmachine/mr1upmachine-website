@@ -12,9 +12,9 @@ pubDate: 'Mar 16 2025'
 ## Ingredients
 
 - 2 curry mix packets (I prefer 1 [Vermont Curry](https://amzn.com/dp/B071RLJP2S) & 1 [Java Curry](https://amzn.com/dp/B081G7V3P7))
-- 1-1½ large onion, diced
-- 3-4 large potatoes, cubed, skin optional
-- 2 red apples, cubed (Honeycrisp ideally)
+- 1-2 large onion, diced
+- 3-4 medium potatoes, cubed, skin optional
+- 2-3 red apples, cubed (Honeycrisp ideally)
 - 2-3 carrots, peeled & cubed
 - 2 bell peppers, sliced into strips
 - 1 tbsp minced ginger (I use [paste](https://www.kroger.com/p/spice-world-squeeze-ginger/0007096900440) because I'm lazy)
@@ -22,6 +22,7 @@ pubDate: 'Mar 16 2025'
 - 1 quart vegetable broth
 - ¼ cup soy sauce
 - 1 tbsp sesame oil
+- dark chocolate (½ bar roughly)
 - white rice
 - water
 
