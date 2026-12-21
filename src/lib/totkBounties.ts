@@ -1,14 +1,14 @@
 import {
-  faCamera,
-  faVihara,
-  faSeedling,
-  faMountain,
-  faBucket,
-  faShieldHalved,
-  faUtensils,
-  faCircle,
-  type IconDefinition,
-} from '@fortawesome/free-solid-svg-icons';
+  Camera,
+  Circle,
+  Landmark,
+  Mountain,
+  PaintBucket,
+  ShieldHalf,
+  Sprout,
+  Utensils,
+  type IconNode,
+} from 'lucide';
 import { LIGHTROOT_SUFFIX, PRISTINE_SUFFIX } from './totkPatterns';
 
 export type BountyTicket = {
@@ -32,21 +32,21 @@ export type BountySnapshot = {
 
 // Display style per bounty type. Unknown types fall back to DEFAULT_STYLE.
 // image: file in public/totk-icons (invert: flip white icons to dark for the white cards);
-// icon: FontAwesome fallback when there's no image.
-type TypeStyle = { icon: IconDefinition; color: string; image?: string; invert?: boolean };
+// icon: Lucide fallback when there's no image.
+type TypeStyle = { icon: IconNode; color: string; image?: string; invert?: boolean };
 
 const TYPE_STYLES: Record<string, TypeStyle> = {
-  photo: { icon: faCamera, color: '#65a30d', image: '/totk-icons/photo.png' },
-  shrine: { icon: faVihara, color: '#0284c7', image: '/totk-icons/shrine.png' },
-  lightroot: { icon: faSeedling, color: '#ca8a04', image: '/totk-icons/lightroot.png' },
-  cave: { icon: faMountain, color: '#92400e', image: '/totk-icons/cave.png' },
-  well: { icon: faBucket, color: '#475569', image: '/totk-icons/well.png' },
-  armor: { icon: faShieldHalved, color: '#7e22ce', image: '/totk-icons/armor.png', invert: true },
-  recipe: { icon: faUtensils, color: '#ea580c', image: '/totk-icons/recipe.png', invert: true },
+  photo: { icon: Camera, color: '#65a30d', image: '/totk-icons/photo.png' },
+  shrine: { icon: Landmark, color: '#0284c7', image: '/totk-icons/shrine.png' },
+  lightroot: { icon: Sprout, color: '#ca8a04', image: '/totk-icons/lightroot.png' },
+  cave: { icon: Mountain, color: '#92400e', image: '/totk-icons/cave.png' },
+  well: { icon: PaintBucket, color: '#475569', image: '/totk-icons/well.png' },
+  armor: { icon: ShieldHalf, color: '#7e22ce', image: '/totk-icons/armor.png', invert: true },
+  recipe: { icon: Utensils, color: '#ea580c', image: '/totk-icons/recipe.png', invert: true },
 };
 
 const DEFAULT_STYLE: TypeStyle = {
-  icon: faCircle,
+  icon: Circle,
   color: '#0f766e',
 };
 

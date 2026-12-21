@@ -1,0 +1,40 @@
+---
+import { isBrandIcon, type SiteIcon } from '../lib/icons';
+
+interface Props {
+  icon: SiteIcon;
+  /** Width and height in pixels. */
+  size?: number;
+  class?: string;
+}
+
+// Lucide icons (lucide.dev, ISC licence) as inline SVG in the text colour, and brand marks filled with it.
+// Hidden from screen readers: what it's on carries the name.
+const { icon, size = 24, class: className } = Astro.props;
+const shared = {
+  viewBox: '0 0 24 24',
+  width: size,
+  height: size,
+  class: className,
+  'aria-hidden': 'true' as const,
+};
+---
+
+{isBrandIcon(icon) ? (
+  <svg {...shared} fill="currentColor">
+    <path d={icon.path} />
+  </svg>
+) : (
+  <svg
+    {...shared}
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    {icon.map(([Tag, attrs]) => (
+      <Tag {...attrs} />
+    ))}
+  </svg>
+)}

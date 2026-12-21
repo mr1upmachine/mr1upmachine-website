@@ -1,10 +1,10 @@
 ---
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import type { SiteIcon } from '../lib/icons';
+import Icon from './Icon.astro';
 
 interface Props {
   brandColor: string;
-  icon: IconDefinition;
+  icon: SiteIcon;
   srText: string;
   url: string;
 }
@@ -14,7 +14,7 @@ const { brandColor, icon, srText, url } = Astro.props;
 
 <a class="transition-colors" href={url} target="_blank" rel="noopener noreferrer">
   <span class="sr-only">{srText}</span>
-  <FontAwesomeIcon icon={icon} height="32px" width="32px" aria-hidden="true" />
+  <Icon icon={icon} size={32} />
 </a>
 <style define:vars={{ brandColor }}>
   a:hover,
