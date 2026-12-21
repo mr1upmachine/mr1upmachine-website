@@ -16,7 +16,9 @@ import { HEADER_LINKS, SITE_TITLE } from '../consts';
       </a>
     </h2>
     <div class="flex gap-4">
-      {HEADER_LINKS.map((item) => <HeaderLink href={item.href}>{item.label}</HeaderLink>)}
+      {HEADER_LINKS.map((item) => (
+        <HeaderLink href={item.href}>{item.label}</HeaderLink>
+      ))}
     </div>
   </nav>
 </header>

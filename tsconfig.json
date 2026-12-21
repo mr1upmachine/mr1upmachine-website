@@ -3,10 +3,11 @@
   "include": [
     ".astro/types.d.ts",
     "**/*",
-    "./worker-configuration.d.ts"
+    ".cloudflare/types"
   ],
   "exclude": [
-    "dist"
+    "dist",
+    ".cloudflare/output"
   ],
   "compilerOptions": {
     "strict": true,

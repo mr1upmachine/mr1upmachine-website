@@ -1,6 +1,5 @@
 ---
-const stars = Array.from({ length: 500 }).map((v, i) => ({
-  id: i,
+const stars = Array.from({ length: 500 }, () => ({
   top: `${Math.pow(Math.random(), 15) * 100}vh`, // Random vertical position
   left: `${Math.random() * 100}vw`, // Random horizontal position
   size: `${Math.random() * 3 + 0.1}px`, // Random star size
@@ -12,20 +11,18 @@ const stars = Array.from({ length: 500 }).map((v, i) => ({
   aria-hidden="true"
   class="fixed h-full w-full z-[-1] overflow-hidden bg-linear-0 from-3% to-35% from-sky-950 to-slate-950"
 >
-  {
-    stars.map((star) => (
-      <div
-        class="star absolute bg-white rounded-full"
-        style={{
-          top: star.top,
-          left: star.left,
-          width: star.size,
-          height: star.size,
-          animationDelay: star.twinkleDelay,
-        }}
-      />
-    ))
-  }
+  {stars.map((star) => (
+    <div
+      class="star absolute bg-white rounded-full"
+      style={{
+        top: star.top,
+        left: star.left,
+        width: star.size,
+        height: star.size,
+        animationDelay: star.twinkleDelay,
+      }}
+    />
+  ))}
 </div>
 <style>
   .star {
