@@ -1,64 +1,38 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
-import { SITE_TITLE } from '../consts';
-import NightBackground from '../components/NightBackground.astro';
+import SiteBase from '../components/SiteBase.astro';
 
 type Props = CollectionEntry<'recipe'>['data'];
 
 const { title, pubDate, updatedDate, suitableForDiet } = Astro.props;
 ---
 
-<html lang="en">
-  <head>
-    <BaseHead title={[title, SITE_TITLE].join(' | ')} />
-    <style>
-      .date {
-        margin-bottom: 0.5em;
-        color: rgb(var(--gray));
-      }
-      .last-updated-on {
-        font-style: italic;
-      }
-    </style>
-  </head>
-
-  <body>
-    <NightBackground />
-    <Header />
-    <main class="px-2 sm:px-8 py-6 flex justify-center">
-      <article
-        class="prose bg-white shadow-md rounded-lg p-6"
-        itemscope
-        itemtype="https://schema.org/Recipe"
-      >
-        <div class="text-center">
-          <h1 class="text-4xl font-bold m-0! mb-2!" itemprop="name">{title}</h1>
-          <div class="date">
-            <FormattedDate date={pubDate} itemprop="datePublished" />
-            {
-              updatedDate && (
-                <div class="last-updated-on">
-                  Last updated on <FormattedDate date={updatedDate} />
-                </div>
-              )
-            }
+<SiteBase title={title}>
+  <article
+    class="prose bg-white shadow-md rounded-lg p-6"
+    itemscope
+    itemtype="https://schema.org/Recipe"
+  >
+    <div class="text-center">
+      <h1 class="text-4xl font-bold m-0! mb-2!" itemprop="name">
+        {title}
+      </h1>
+      <div class="mb-[0.5em]">
+        <FormattedDate date={pubDate} itemprop="datePublished" />
+        {updatedDate && (
+          <div class="italic">
+            Last updated on <FormattedDate date={updatedDate} />
           </div>
-        </div>
-        <hr class="my-6!" />
-        <div>
-          <slot />
-        </div>
-        {
-          suitableForDiet && (
-            <meta itemprop="suitableForDiet" content={`https://schema.org/${suitableForDiet}`} />
-          )
-        }
-      </article>
-    </main>
-    <Footer />
-  </body>
-</html>
+        )}
+      </div>
+    </div>
+    <hr class="my-6!" />
+    <div>
+      <slot />
+    </div>
+    {suitableForDiet && (
+      <meta itemprop="suitableForDiet" content={`https://schema.org/${suitableForDiet}`} />
+    )}
+  </article>
+</SiteBase>

@@ -1,24 +1,10 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import NightBackground from '../components/NightBackground.astro';
+import SiteBase from '../components/SiteBase.astro';
 ---
 
-<!doctype html>
-<html class="h-full" lang="en">
-  <head>
-    <BaseHead />
-  </head>
-  <body class="h-full">
-    <NightBackground />
-    <Header />
-    <main class="text-white">
-      <div class="pt-[22vh] text-center">
-        <div class="text-7xl">Sean Hale</div>
-        <div class="mt-1">I slap a keyboard and accidentally make things sometimes.</div>
-      </div>
-    </main>
-    <Footer className="fixed bottom-0 left-0 right-0" />
-  </body>
-</html>
+<SiteBase fixedFooter>
+  <div class="pt-[calc(22vh-1.5rem)] text-center text-white">
+    <div class="text-7xl">Sean Hale</div>
+    <div class="mt-1">I slap a keyboard and accidentally make things sometimes.</div>
+  </div>
+</SiteBase>

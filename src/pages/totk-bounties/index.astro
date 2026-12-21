@@ -214,6 +214,7 @@ const remaining = items.length - totalDone;
 <script>
   document.querySelectorAll<HTMLElement>('[data-bounty-list]').forEach((root) => {
     const search = root.querySelector<HTMLInputElement>('[data-search]');
+    // Cast because the Workers runtime types redeclare Element, which <select> elements don't fit
     const typeFilter = root.querySelector('[data-type-filter]') as HTMLSelectElement | null;
     const statusFilter = root.querySelector('[data-status-filter]') as HTMLSelectElement | null;
     const list = root.querySelector<HTMLUListElement>('[data-items]');

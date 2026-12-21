@@ -8,11 +8,9 @@ const { date, itemprop } = Astro.props;
 ---
 
 <time datetime={date.toISOString()} itemprop={itemprop}>
-  {
-    date.toLocaleDateString('en-us', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    })
-  }
+  {date.toLocaleDateString('en-us', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  })}
 </time>
