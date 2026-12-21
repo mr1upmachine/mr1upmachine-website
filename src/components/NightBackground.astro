@@ -1,15 +1,14 @@
 ---
-import { PLAIN_STAR, starColor } from '../lib/nightSky';
+import { PLAIN_STAR, starColor, starTop } from '../lib/nightSky';
 
-const STAR_COUNT = 500;
+const STAR_COUNT = 200;
 
-// Most stars are near the top: a random number to a high power is nearly always small.
 const stars = Array.from({ length: STAR_COUNT }, () => {
   const color = starColor(Math.random);
   // On the smallest stars a color couldn't be seen.
   const minSize = color === PLAIN_STAR ? 0.1 : 1.5;
   return {
-    top: `${Math.random() ** 15 * 100}vh`,
+    top: `${starTop(Math.random)}vh`,
     left: `${Math.random() * 100}vw`,
     size: `${Math.random() * 3 + minSize}px`,
     color,

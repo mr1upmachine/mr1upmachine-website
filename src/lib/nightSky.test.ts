@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { PLAIN_STAR, STAR_TINTS, TINTED_SHARE, pick, pickSometimes, starColor } from './nightSky';
+import {
+  PLAIN_STAR,
+  STAR_TINTS,
+  TINTED_SHARE,
+  pick,
+  pickSometimes,
+  starColor,
+  starTop,
+} from './nightSky';
 
 /** Gives these numbers, one after the other. */
 const rolls = (...numbers: number[]) => {
@@ -41,5 +49,27 @@ describe('starColor', () => {
     [0, 0.999, STAR_TINTS.at(-1)],
   ])('rolls of %d and %d give %j', (share, tint, color) => {
     expect(starColor(rolls(share, tint))).toBe(color);
+  });
+});
+
+describe('starTop', () => {
+  it.each([
+    [0, 0],
+    [0.5, 41.25],
+    [0.7878, 65],
+    [0.947, 82.5],
+    [1, 100],
+  ])('a roll of %d is %d% down', (roll, top) => {
+    expect(starTop(rolls(roll))).toBeCloseTo(top, 1);
+  });
+
+  it.each([
+    [0, 32.5, 0.394],
+    [32.5, 65, 0.394],
+    [65, 82.5, 0.159],
+    [82.5, 100, 0.053],
+  ])('from %d% to %d% down are %d of the stars', (from, to, share) => {
+    const tops = Array.from({ length: 1000 }, (_, i) => starTop(() => i / 1000));
+    expect(tops.filter((top) => top >= from && top < to).length / 1000).toBeCloseTo(share, 2);
   });
 });
