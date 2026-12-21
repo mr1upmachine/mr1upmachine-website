@@ -1,5 +1,5 @@
 ---
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import Icon from './Icon.astro';
 import { typeStyle } from '../lib/totkBounties';
 
 interface Props {
@@ -27,6 +27,6 @@ const { icon, color, image, invert } = typeStyle(type);
       class:list={[invert && 'invert']}
     />
   ) : (
-    <FontAwesomeIcon icon={icon} height={`${size}px`} width={`${size}px`} />
+    <Icon icon={icon} size={size} />
   )}
 </span>

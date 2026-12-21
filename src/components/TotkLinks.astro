@@ -1,6 +1,6 @@
 ---
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBookOpen, faMapLocationDot } from '@fortawesome/free-solid-svg-icons';
+import { BookOpen, MapPinned } from 'lucide';
+import Icon from './Icon.astro';
 import { mapUrl, wikiUrl } from '../lib/totkBounties';
 
 interface Props {
@@ -24,7 +24,7 @@ const linkClass =
       title={`Find ${text} on the object map`}
     >
       <span class="sr-only">Find {text} on the object map</span>
-      <FontAwesomeIcon icon={faMapLocationDot} height="16px" width="16px" aria-hidden="true" />
+      <Icon icon={MapPinned} size={16} />
     </a>
   ) : (
     <span class="h-7 w-7" aria-hidden="true" />
@@ -37,6 +37,6 @@ const linkClass =
     title={`${text} on Zelda Dungeon wiki`}
   >
     <span class="sr-only">{text} on Zelda Dungeon wiki</span>
-    <FontAwesomeIcon icon={faBookOpen} height="16px" width="16px" aria-hidden="true" />
+    <Icon icon={BookOpen} size={16} />
   </a>
 </span>

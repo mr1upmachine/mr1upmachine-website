@@ -20,26 +20,18 @@
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/mdx": "^8.2.0",
-    "@astrojs/react": "^7.1.10",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@fortawesome/fontawesome-svg-core": "^7.3.1",
-    "@fortawesome/free-brands-svg-icons": "^7.3.1",
-    "@fortawesome/free-regular-svg-icons": "^7.3.1",
-    "@fortawesome/free-solid-svg-icons": "^7.3.1",
-    "@fortawesome/react-fontawesome": "^3.5.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "lucide": "^1.94.0",
+    "simple-icons": "^16.41.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/typography": "^0.5.20",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
     "@typescript-eslint/parser": "^8.76.0",
     "cf": "^1.2.0",
     "eslint": "^10.17.0",

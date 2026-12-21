@@ -1,15 +1,9 @@
-import {
-  faTwitch,
-  faYoutube,
-  faBluesky,
-  faGithub,
-  faDiscord,
-} from '@fortawesome/free-brands-svg-icons';
-import { faEnvelope } from '@fortawesome/free-regular-svg-icons';
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { Mail } from 'lucide';
+import { siBluesky, siDiscord, siGithub, siTwitch, siYoutube } from 'simple-icons';
+import type { SiteIcon } from './lib/icons';
 
 export interface Social {
-  icon: IconDefinition;
+  icon: SiteIcon;
   brandColor: string;
   srText: string;
   url: string;
@@ -33,37 +27,37 @@ export const SITE_TITLE = "mr1upmachine's website";
 export const SITE_DESCRIPTION = 'A simple website used by mr1upmachine to do some dumb stuff';
 export const SOCIALS: Social[] = [
   {
-    icon: faTwitch,
+    icon: siTwitch,
     brandColor: '#8956FB',
     srText: 'Follow me on Twitch',
     url: 'https://www.twitch.tv/mr1upmachine',
   },
   {
-    icon: faYoutube,
+    icon: siYoutube,
     brandColor: '#FF0000',
     srText: 'Follow me on YouTube',
     url: 'https://www.youtube.com/@mr1upmachineLive',
   },
   {
-    icon: faBluesky,
+    icon: siBluesky,
     brandColor: '#0085ff',
     srText: 'Follow me on Bluesky',
     url: 'https://bsky.app/profile/mr1upmachine.com',
   },
   {
-    icon: faGithub,
+    icon: siGithub,
     brandColor: '#777777',
     srText: "See what I've built on Github",
     url: 'https://github.com/Mr1upMachine',
   },
   {
-    icon: faDiscord,
+    icon: siDiscord,
     brandColor: '#5865F2',
     srText: 'Shoot me a message on Discord',
     url: 'https://discord.com/users/251015921596891137',
   },
   {
-    icon: faEnvelope,
+    icon: Mail,
     brandColor: '#00FF00',
     srText: 'Shoot me an email',
     url: 'mailto:sean@mr1upmachine.com',
