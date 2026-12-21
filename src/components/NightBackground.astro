@@ -1,29 +1,37 @@
 ---
-const STAR_COUNT = 500;
+import { PLAIN_STAR, starColor, starTop } from '../lib/nightSky';
 
-// Most stars are near the top: a random number to a high power is nearly always small.
-const stars = Array.from({ length: STAR_COUNT }, () => ({
-  top: `${Math.random() ** 15 * 100}vh`,
-  left: `${Math.random() * 100}vw`,
-  size: `${Math.random() * 3 + 0.1}px`,
-  twinkleDelay: `${Math.random() * -15}s`,
-}));
+const STAR_COUNT = 200;
+
+const stars = Array.from({ length: STAR_COUNT }, () => {
+  const color = starColor(Math.random);
+  // On the smallest stars a color couldn't be seen.
+  const minSize = color === PLAIN_STAR ? 0.1 : 1.5;
+  return {
+    top: `${starTop(Math.random)}vh`,
+    left: `${Math.random() * 100}vw`,
+    size: `${Math.random() * 3 + minSize}px`,
+    color,
+    twinkleDelay: `${Math.random() * -15}s`,
+  };
+});
 ---
 
 <div
   aria-hidden="true"
   class="fixed -z-10 h-full w-full overflow-hidden bg-linear-0 from-sky-950 from-3% to-slate-950 to-35%"
 >
-  {stars.map(({ top, left, size, twinkleDelay }) => (
+  {stars.map(({ top, left, size, color, twinkleDelay }) => (
     <div
-      class="star absolute rounded-full bg-white"
-      style={{ top, left, width: size, height: size, animationDelay: twinkleDelay }}
+      class="star absolute rounded-full"
+      style={{ top, left, width: size, height: size, color, animationDelay: twinkleDelay }}
     />
   ))}
 </div>
 <style>
   .star {
-    box-shadow: 0 0 10px 2px white;
+    background: currentColor;
+    box-shadow: 0 0 10px 2px currentColor;
     opacity: 0.6;
     transform: scale(0.6);
   }
