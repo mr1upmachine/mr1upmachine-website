@@ -18,6 +18,21 @@ const stars = Array.from({ length: STAR_COUNT }, () => {
 
 const MOON_RADIUS = 50;
 const FULL_MOON = moonPath(0.5, MOON_RADIUS);
+
+/** The moon's dark plains, roughly where they are on the side we see: x, y, width and height from the middle. */
+const SEAS = [
+  [-35, -9, 10, 20], // Procellarum
+  [-23, -6, 13, 11], // Insularum
+  [-14, -25, 16, 14], // Imbrium
+  [13, -22, 10, 10], // Serenitatis
+  [24, -8, 13, 11], // Tranquillitatis
+  [41, -15, 3.5, 5.5], // Crisium
+  [38, 7, 5, 9], // Fecunditatis
+  [28, 13, 4.5, 5], // Nectaris
+  [-15, 15, 11, 9], // Nubium
+  [-30, 20, 5, 6], // Humorum
+  [0, -41, 17, 2], // Frigoris
+];
 ---
 
 <div
@@ -31,16 +46,66 @@ const FULL_MOON = moonPath(0.5, MOON_RADIUS);
     />
   ))}
   <svg class="moon absolute" viewBox="-50 -50 100 100" data-radius={MOON_RADIUS}>
-    <filter id="moon-blur" filterUnits="userSpaceOnUse" x="-150" y="-150" width="300" height="300">
-      <feGaussianBlur stdDeviation="18"></feGaussianBlur>
-    </filter>
+    <defs>
+      <clipPath id="moon-disc">
+        <circle r={MOON_RADIUS}></circle>
+      </clipPath>
+      <radialGradient id="moon-limb">
+        <stop offset="60%" stop-opacity="0"></stop>
+        <stop offset="100%" stop-opacity="0.24"></stop>
+      </radialGradient>
+      <radialGradient id="moon-tycho">
+        <stop offset="8%" stop-color="#fffdf8"></stop>
+        <stop offset="18%" stop-color="#fffdf8" stop-opacity="0.5"></stop>
+        <stop offset="100%" stop-color="#fffdf8" stop-opacity="0"></stop>
+      </radialGradient>
+      <filter
+        id="moon-blur"
+        filterUnits="userSpaceOnUse"
+        x="-150"
+        y="-150"
+        width="300"
+        height="300"
+      >
+        <feGaussianBlur stdDeviation="18"></feGaussianBlur>
+      </filter>
+      {/* Makes the edges uneven, then soft. */}
+      <filter id="moon-rough" filterUnits="userSpaceOnUse" x="-60" y="-60" width="120" height="120">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.07"
+          numOctaves="3"
+          seed="4"
+        ></feTurbulence>
+        <feDisplacementMap
+          in="SourceGraphic"
+          scale="14"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        ></feDisplacementMap>
+        <feGaussianBlur stdDeviation="2"></feGaussianBlur>
+      </filter>
+      {/* Doubling the blurred edge makes it fade outward only, so the moon's own edge stays dark. */}
+      <filter id="moon-dusk" filterUnits="userSpaceOnUse" x="-60" y="-60" width="120" height="120">
+        <feGaussianBlur stdDeviation="2"></feGaussianBlur>
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="2"></feFuncA>
+        </feComponentTransfer>
+      </filter>
+    </defs>
     <path class="glow" d={FULL_MOON} filter="url(#moon-blur)"></path>
-    <circle class="surface" r={MOON_RADIUS}></circle>
-    <circle class="crater" cx="-18" cy="-16" r="8.5"></circle>
-    <circle class="crater" cx="8" cy="12" r="11"></circle>
-    <circle class="crater pale" cx="12" cy="-24" r="5.8"></circle>
-    <circle class="crater pale" cx="-22" cy="18" r="6.9"></circle>
-    <path class="shade"></path>
+    <g clip-path="url(#moon-disc)">
+      <circle class="surface" r={MOON_RADIUS}></circle>
+      <g class="seas" filter="url(#moon-rough)">
+        {SEAS.map(([cx, cy, rx, ry]) => (
+          <ellipse cx={cx} cy={cy} rx={rx} ry={ry} />
+        ))}
+      </g>
+      {/* The bright crater Tycho, and the paler ground around it. */}
+      <circle cx="-7" cy="34" r="16" fill="url(#moon-tycho)"></circle>
+      <circle r={MOON_RADIUS} fill="url(#moon-limb)"></circle>
+      <path class="shade" filter="url(#moon-dusk)"></path>
+    </g>
   </svg>
 </div>
 <script>
@@ -64,6 +129,8 @@ const FULL_MOON = moonPath(0.5, MOON_RADIUS);
     width: clamp(2.5rem, 5vw, 4.5rem);
     aspect-ratio: 1;
     overflow: visible;
+    /* The filters' default rounds dark colors off, which tints the shade. */
+    color-interpolation-filters: sRGB;
   }
 
   /* Without scripts the moon stays full. With them, it waits for its phase, so it doesn't flash full first. */
@@ -79,15 +146,12 @@ const FULL_MOON = moonPath(0.5, MOON_RADIUS);
   }
 
   .surface {
-    fill: #e4e6eb;
+    fill: #e4e1d9;
   }
 
-  .crater {
-    fill: #b9bfca;
-  }
-
-  .crater.pale {
-    fill: #c3c8d2;
+  .seas {
+    fill: #85837f;
+    opacity: 0.7;
   }
 
   /* Lets a little through, so the dark side can still be seen. */
