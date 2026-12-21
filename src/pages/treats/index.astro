@@ -1,10 +1,11 @@
 ---
-export const prerender = false;
 import SiteBase from '../../components/SiteBase.astro';
 import StreamList from '../../components/StreamList.astro';
+
+export const prerender = false;
 ---
 
-<SiteBase>
+<SiteBase title="Treats">
   <StreamList
     kvKey="stream_treats"
     headerText="You get a/an _____ from the local bakery!"

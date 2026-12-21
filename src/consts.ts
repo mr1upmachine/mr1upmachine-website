@@ -6,10 +6,32 @@ import {
   faDiscord,
 } from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope } from '@fortawesome/free-regular-svg-icons';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+
+export interface Social {
+  icon: IconDefinition;
+  brandColor: string;
+  srText: string;
+  url: string;
+}
+
+export interface ChatCommand {
+  /** Without the "!". Several are different names for the same thing, or a pair that undo each other. */
+  command: string | string[];
+  description: string;
+  /** The page that has more about it. */
+  url?: string;
+}
+
+export interface TtsVoice {
+  name: string;
+  /** Another name it answers to. */
+  alias?: string;
+}
 
 export const SITE_TITLE = "mr1upmachine's website";
 export const SITE_DESCRIPTION = 'A simple website used by mr1upmachine to do some dumb stuff';
-export const SOCIALS = [
+export const SOCIALS: Social[] = [
   {
     icon: faTwitch,
     brandColor: '#8956FB',
@@ -63,7 +85,7 @@ export const HEADER_LINKS = [
   },
 ];
 
-export const ALL_COMMANDS = [
+export const ALL_COMMANDS: ChatCommand[] = [
   {
     command: '8ball',
     description: 'Get an answer to a yes or no question',
@@ -150,7 +172,7 @@ export const ALL_COMMANDS = [
   },
   {
     command: 'rat',
-    description: 'on no, a rat',
+    description: 'oh no, a rat',
   },
   {
     command: 'roulette',
@@ -184,7 +206,7 @@ export const ALL_COMMANDS = [
   },
 ];
 
-export const SUB_COMMANDS = [
+export const SUB_COMMANDS: ChatCommand[] = [
   {
     command: 'addcurrency',
     description:
@@ -226,7 +248,7 @@ export const SUB_COMMANDS = [
   },
 ];
 
-export const VIP_COMMANDS = [
+export const VIP_COMMANDS: ChatCommand[] = [
   {
     command: 'hw',
     description: 'Assign the streamer some homework for later.',
@@ -251,7 +273,7 @@ export const VIP_COMMANDS = [
   },
 ];
 
-export const MOD_COMMANDS = [
+export const MOD_COMMANDS: ChatCommand[] = [
   {
     command: 'adsnooze',
     description: 'snoozes the ads for 3 minutes',
@@ -386,20 +408,21 @@ export const MOD_COMMANDS = [
   },
 ];
 
-export const TTS_VOICE_SRC_PATTERN = '/tts-demo-{voice}.wav';
-type TtsVoice = string | [string, string];
 export const TTS_VOICES: TtsVoice[] = [
-  'amy',
-  'announcer',
-  'brian',
-  ['david', 'default'],
-  'emma',
-  'glados',
-  'narrator',
-  'parable',
-  'russell',
-  'salli',
-  'shadow',
-  'spongebob',
-  'witch',
+  { name: 'amy' },
+  { name: 'announcer' },
+  { name: 'brian' },
+  { name: 'david', alias: 'default' },
+  { name: 'emma' },
+  { name: 'glados' },
+  { name: 'narrator' },
+  { name: 'parable' },
+  { name: 'russell' },
+  { name: 'salli' },
+  { name: 'shadow' },
+  { name: 'spongebob' },
+  { name: 'witch' },
 ];
+
+/** Where a voice's sample is, in public/. */
+export const ttsVoiceSrc = (name: string) => `/tts-demo-${name}.wav`;

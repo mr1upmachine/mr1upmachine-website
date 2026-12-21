@@ -1,24 +1,17 @@
 ---
-/* eslint-disable astro/jsx-a11y/media-has-caption */
 import { faPlayCircle } from '@fortawesome/free-regular-svg-icons';
-import { TTS_VOICE_SRC_PATTERN, TTS_VOICES } from '../../consts';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { TTS_VOICES, ttsVoiceSrc } from '../../consts';
 import InlineCode from '../../components/InlineCode.astro';
 import SiteBase from '../../components/SiteBase.astro';
 
-const voices = TTS_VOICES.map((voice) => (typeof voice === 'string' ? [voice] : voice))
-  .map(([label, alias], i) => ({
-    label,
-    alias,
-    id: `voice-audio-button-${i}`,
-    src: TTS_VOICE_SRC_PATTERN.replace('{voice}', label),
-  }))
-  .toSorted((a, b) => a.label.localeCompare(b.label));
+const voices = TTS_VOICES.toSorted((a, b) => a.name.localeCompare(b.name));
 ---
 
-<SiteBase fixedFooter>
-  <section class="flex flex-col gap-6 text-[#364153] basis-[70ch] max-w-[70ch]">
-    <section class="flex flex-col gap-2 p-2 text-lg bg-white shadow-md rounded-lg">
+<SiteBase title="Text to speech" description="The text to speech voices chat can use, with samples">
+  <h1 class="sr-only">Text to speech</h1>
+  <div class="space-y-6">
+    <section class="card flex flex-col gap-2">
       <p>
         Text to speech is only enabled for <strong>moderators</strong> and <strong>VIPs</strong>
       </p>
@@ -36,22 +29,35 @@ const voices = TTS_VOICES.map((voice) => (typeof voice === 'string' ? [voice] : 
         <InlineCode>!setvoice russell</InlineCode> for russell)
       </p>
     </section>
-    <ul class="grid grid-cols-2 gap-6">
-      {voices.map((voice) => (
-        <li class="flex items-center bg-white hover:opacity-85 shadow-md rounded-lg">
-          <audio id={voice.id} src={voice.src} />
+    <ul class="grid grid-cols-2 gap-3 sm:gap-6">
+      {voices.map(({ name, alias }) => (
+        <li>
           <button
-            class="grow flex items-center gap-2 p-2 cursor-pointer"
-            onclick={'document.getElementById("' + voice.id + '").play()'}
+            type="button"
+            class="card flex w-full cursor-pointer items-center gap-2 hover:opacity-85"
+            aria-label={`Play the ${name} voice`}
+            data-voice={ttsVoiceSrc(name)}
           >
-            <FontAwesomeIcon height="30px" icon={faPlayCircle} width="30px" />
-            <div>
-              <span class="text-3xl">{voice.label}</span>
-              {voice.alias && <sup class="ml-1 mb-1 text-xl opacity-70">{voice.alias}</sup>}
-            </div>
+            <FontAwesomeIcon className="shrink-0" height="30px" icon={faPlayCircle} width="30px" />
+            <span class="min-w-0 text-xl wrap-anywhere sm:text-3xl">
+              {name}
+              {alias && <sup class="ml-1 text-sm opacity-70 sm:text-xl">{alias}</sup>}
+            </span>
           </button>
         </li>
       ))}
     </ul>
-  </section>
+  </div>
 </SiteBase>
+
+<script>
+  // One player for every voice, so starting a sample stops the one before it.
+  const player = new Audio();
+
+  document.querySelectorAll<HTMLButtonElement>('[data-voice]').forEach((button) =>
+    button.addEventListener('click', () => {
+      player.src = button.dataset.voice ?? '';
+      void player.play();
+    })
+  );
+</script>

@@ -3,15 +3,13 @@
 
 @layer base {
   html {
-    @apply text-gray-300;
-    background-color: #052f4a;
-    color: #364153;
+    @apply bg-sky-950 text-gray-700;
   }
 }
 
 @layer components {
   .card {
-    @apply p-2 text-lg  bg-white shadow-md rounded-lg;
+    @apply rounded-lg bg-white p-2 text-lg shadow-md;
   }
 
   .link {
@@ -24,5 +22,33 @@
     @apply text-inherit no-underline underline-offset-2 transition-colors;
     @apply hover:text-sky-800 hover:underline;
     @apply focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800;
+  }
+
+  /* A search box or dropdown above a list. */
+  .field {
+    @apply rounded-md border border-neutral-300 bg-white px-3 py-2;
+  }
+
+  /* The dark settings panel under an editor's preview, and what's in it. */
+  .editor-panel {
+    @apply flex flex-col gap-3 rounded-lg border border-neutral-700 bg-neutral-900 p-3 text-neutral-100;
+  }
+
+  .editor-label {
+    @apply flex flex-col gap-1 text-xs leading-4 text-neutral-400;
+  }
+
+  .editor-input {
+    @apply h-8.5 rounded border border-neutral-600 bg-neutral-800 px-2 text-[13px] text-white;
+    @apply aria-invalid:border-red-500;
+  }
+
+  .editor-btn {
+    @apply h-8.5 cursor-pointer rounded border border-neutral-600 bg-neutral-700 px-3 text-[13px] text-white;
+    @apply enabled:hover:bg-neutral-600 disabled:cursor-default disabled:opacity-40;
+  }
+
+  .editor-status {
+    @apply min-h-4 font-mono text-xs leading-4 wrap-anywhere text-neutral-400;
   }
 }

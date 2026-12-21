@@ -1,4 +1,5 @@
 // @ts-check
+import process from 'node:process';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -34,5 +35,8 @@ export default defineConfig({
     },
   },
 
-  adapter: cloudflare(),
+  adapter: cloudflare({
+    // The end-to-end tests keep their own local KV, apart from the one `npm start` uses.
+    persistState: process.env.KV_STATE_DIR ? { path: process.env.KV_STATE_DIR } : undefined,
+  }),
 });

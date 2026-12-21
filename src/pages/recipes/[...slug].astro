@@ -2,19 +2,17 @@
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import Recipe from '../../layouts/Recipe.astro';
 
-export async function getStaticPaths() {
-  const posts = await getCollection('recipe');
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: post,
-  }));
-}
 type Props = CollectionEntry<'recipe'>;
 
-const post = Astro.props;
-const { Content } = await render(post);
+export async function getStaticPaths() {
+  const recipes = await getCollection('recipe');
+  return recipes.map((recipe) => ({ params: { slug: recipe.id }, props: recipe }));
+}
+
+const recipe = Astro.props;
+const { Content } = await render(recipe);
 ---
 
-<Recipe {...post.data}>
+<Recipe {...recipe.data}>
   <Content />
 </Recipe>

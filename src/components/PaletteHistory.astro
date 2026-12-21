@@ -2,7 +2,7 @@
 import { env } from 'cloudflare:workers';
 import LocalTime from './LocalTime.astro';
 import { twitchUrl } from '../lib/twitch';
-import { commandText, editorUrl, toHistory, type PaletteEntry } from '../lib/palette';
+import { commandText, editorUrl, toHistory, type PaletteEntry } from '../lib/paletteHistory';
 import { tileGrid } from '../lib/paletteTiles';
 
 const palettes = toHistory(
@@ -12,7 +12,7 @@ const palettes = toHistory(
 
 <section id="past-palettes" class="mt-6 flex flex-col gap-3">
   <header class="card py-4">
-    <h3 class="text-2xl font-bold">Past palettes</h3>
+    <h2 class="text-2xl font-bold">Past palettes</h2>
     <p class="mt-2 text-sm">
       Palettes chat has put behind the stream. Click one to open it in the editor.
     </p>
@@ -56,11 +56,7 @@ const palettes = toHistory(
                 <LocalTime iso={palette.timestamp} />
               </span>
             </div>
-            <button
-              type="button"
-              data-copy={commandText(palette)}
-              class="h-[34px] shrink-0 cursor-pointer rounded border border-neutral-600 bg-neutral-700 px-3 text-[13px] text-white hover:bg-neutral-600"
-            >
+            <button type="button" data-copy={commandText(palette)} class="editor-btn shrink-0">
               Copy !setpalette
             </button>
           </div>
@@ -71,6 +67,7 @@ const palettes = toHistory(
 </section>
 
 <script>
+  import { wireCopyButton } from '../lib/copyButton';
   import { tilePixels } from '../lib/paletteTiles';
 
   document.querySelectorAll<HTMLCanvasElement>('canvas[data-colors]').forEach((canvas) => {
@@ -79,15 +76,7 @@ const palettes = toHistory(
     canvas.getContext('2d')?.putImageData(new ImageData(pixels, width, height), 0, 0);
   });
 
-  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
-    const label = button.textContent;
-    button.addEventListener('click', async () => {
-      const copied = await navigator.clipboard
-        .writeText(button.dataset.copy ?? '')
-        .then(() => true)
-        .catch(() => false);
-      button.textContent = copied ? 'Copied!' : 'Copy failed';
-      setTimeout(() => (button.textContent = label), 1500);
-    });
-  });
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-copy]')
+    .forEach((button) => wireCopyButton(button, () => button.dataset.copy ?? ''));
 </script>

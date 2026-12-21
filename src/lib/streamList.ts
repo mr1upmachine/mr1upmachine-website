@@ -35,3 +35,9 @@ const isSortKey = (key: string): key is SortKey => Object.hasOwn(COMPARE, key);
 /** Sorted copy; an unknown key sorts newest first. */
 export const sortEntries = <T extends Sortable>(entries: readonly T[], key: string): T[] =>
   entries.toSorted(COMPARE[isSortKey(key) ? key : 'newest']);
+
+const counted = (count: number) => `${count} ${count === 1 ? 'entry' : 'entries'}`;
+
+/** Such as "12 entries", or "3 of 12 entries" when a search hides some. */
+export const countText = (visible: number, total: number, searching: boolean): string =>
+  searching ? `${visible} of ${counted(total)}` : counted(total);

@@ -1,7 +1,10 @@
-export type Part = { type: 'text'; value: string } | { type: 'mention'; value: string };
+import { MENTION } from './twitchPatterns';
+
+export type Part = { type: 'text' | 'mention'; value: string };
 
 export const twitchUrl = (username: string) => `https://www.twitch.tv/${username.toLowerCase()}`;
 
+/** Such as "Jan 5 2025 14:05", in the given time zone or else the viewer's. */
 export const formatDateTime = (iso: string, timeZone?: string) =>
   new Date(iso)
     .toLocaleString('en-US', {
@@ -13,16 +16,15 @@ export const formatDateTime = (iso: string, timeZone?: string) =>
       hourCycle: 'h23',
       timeZone,
     })
-    .replace(/,/g, '');
+    .replaceAll(',', '');
 
-const mentionPattern = /(@[A-Za-z0-9_]{1,25})/;
-
+/** A chat text split into plain text and the users it mentions. */
 export const parseText = (text: string): Part[] =>
   text
-    .split(mentionPattern)
-    .filter((segment) => segment.length > 0)
+    .split(MENTION)
+    .filter((segment) => segment !== '')
     .map((segment) =>
-      mentionPattern.test(segment)
+      MENTION.test(segment)
         ? { type: 'mention', value: segment.slice(1) }
         : { type: 'text', value: segment }
     );

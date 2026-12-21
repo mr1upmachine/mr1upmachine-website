@@ -9,6 +9,7 @@ import {
   faCircle,
   type IconDefinition,
 } from '@fortawesome/free-solid-svg-icons';
+import { LIGHTROOT_SUFFIX, PRISTINE_SUFFIX } from './totkPatterns';
 
 export type BountyTicket = {
   id: number;
@@ -49,7 +50,8 @@ const DEFAULT_STYLE: TypeStyle = {
   color: '#0f766e',
 };
 
-export const typeStyle = (type: string) => TYPE_STYLES[type] ?? DEFAULT_STYLE;
+export const typeStyle = (type: string): TypeStyle =>
+  Object.hasOwn(TYPE_STYLES, type) ? TYPE_STYLES[type] : DEFAULT_STYLE;
 
 // Object map layer to search for each type. Types left out have nothing placed on the map
 // (armor sits in chests, recipes are cooked), so they only get a wiki link.
@@ -62,15 +64,42 @@ const MAP_LAYERS: Record<string, 'Surface' | 'Depths'> = {
 };
 
 // "Traveler's Sword (Pristine)" -> "Traveler's Sword"
-const baseName = (text: string) => text.replace(/\s*\(Pristine\)$/i, '');
+const baseName = (text: string) => text.replace(PRISTINE_SUFFIX, '');
 
 export const wikiUrl = (text: string) =>
   `https://www.zeldadungeon.net/wiki/Special:Search?search=${encodeURIComponent(baseName(text))}&go=Go`;
 
 export const mapUrl = (type: string, text: string) => {
+  if (!Object.hasOwn(MAP_LAYERS, type)) return undefined;
   const layer = MAP_LAYERS[type];
-  if (!layer) return undefined;
   // Lightroots are found by their name alone ("Gadohsi"), everything else by the full name
-  const query = type === 'lightroot' ? text.replace(/\s+Lightroot$/i, '') : baseName(text);
+  const query = type === 'lightroot' ? text.replace(LIGHTROOT_SUFFIX, '') : baseName(text);
   return `https://objmap-totk.zeldamods.org/#/map/z3,0,0,${layer}?q=${encodeURIComponent(query)}`;
 };
+
+export interface BountyFilter {
+  /** Lowercase text to look for. */
+  query: string;
+  type: string;
+  /** "open", "done", or anything else for both. */
+  status: string;
+}
+
+const STATUS_WORDS: Record<string, string> = { open: 'remaining', done: 'completed' };
+
+/** Whether a bounty passes the filters. An empty filter lets everything through. */
+export const matchesFilter = (
+  item: { type: string; done: boolean; searchText: string },
+  { query, type, status }: BountyFilter
+): boolean =>
+  (!type || item.type === type) &&
+  (!Object.hasOwn(STATUS_WORDS, status) || (status === 'done') === item.done) &&
+  item.searchText.includes(query);
+
+/** Such as "12 remaining". */
+export const countText = (count: number, status: string): string =>
+  `${count} ${Object.hasOwn(STATUS_WORDS, status) ? STATUS_WORDS[status] : 'total'}`;
+
+/** Whole percent, and 0 of nothing. */
+export const percent = (done: number, total: number): number =>
+  total === 0 ? 0 : Math.round((done / total) * 100);

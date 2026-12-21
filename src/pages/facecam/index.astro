@@ -1,25 +1,25 @@
 ---
+import PageHeader from '../../components/PageHeader.astro';
 import SiteBase from '../../components/SiteBase.astro';
 import { STYLES } from '../../lib/facecam';
 import '../../styles/facecam.css';
-
-const BTN =
-  'h-[34px] cursor-pointer rounded border border-neutral-600 bg-neutral-700 px-3 text-[13px] text-white enabled:hover:bg-neutral-600 disabled:cursor-default disabled:opacity-40';
 ---
 
-<SiteBase>
+<SiteBase
+  title="Facecam overlay editor"
+  description="Put meme text or a wanted poster over the stream's facecam"
+  wide
+>
   <link
+    slot="head"
     href="https://fonts.googleapis.com/css2?family=Anton&family=Rye&display=swap"
     rel="stylesheet"
   />
-  <div class="flex w-full max-w-[1100px] flex-col gap-3">
-    <header class="card py-4">
-      <h3 class="text-2xl font-bold">Facecam overlay editor</h3>
-      <p class="mt-2 text-sm">
-        Put meme text or a wanted poster over my facecam for 15 seconds. Pick a style, type your
-        text, then copy it and paste it into chat.
-      </p>
-    </header>
+  <div class="flex flex-col gap-3">
+    <PageHeader title="Facecam overlay editor">
+      Put meme text or a wanted poster over my facecam for 15 seconds. Pick a style, type your text,
+      then copy it and paste it into chat.
+    </PageHeader>
 
     <div
       class="relative aspect-video overflow-hidden rounded-lg border border-neutral-700 bg-linear-to-br from-slate-700 to-slate-900"
@@ -48,25 +48,22 @@ const BTN =
       </div>
     </div>
 
-    <section
-      class="flex flex-col gap-3 rounded-lg border border-neutral-700 bg-neutral-900 p-3 text-neutral-100"
-      aria-label="Facecam overlay settings"
-    >
+    <section class="editor-panel" aria-label="Facecam overlay settings">
       <div class="flex flex-wrap items-center gap-3">
         <fieldset class="flex flex-wrap gap-3">
           <legend class="sr-only">Style</legend>
           {STYLES.map((style) => (
-            <label class="flex h-[34px] cursor-pointer items-center rounded border border-neutral-600 bg-neutral-800 px-3 text-[13px] text-white hover:bg-neutral-700 has-checked:border-sky-400 has-checked:bg-sky-900 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sky-400">
+            <label class="editor-btn flex items-center bg-neutral-800 hover:bg-neutral-700 has-checked:border-sky-400 has-checked:bg-sky-900 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sky-400">
               <input type="radio" name="style" value={style.key} class="sr-only" />
               {style.label}
             </label>
           ))}
         </fieldset>
         <div class="ml-auto flex flex-wrap gap-3">
-          <button id="copy-command" type="button" class={BTN}>
+          <button id="copy-command" type="button" class="editor-btn">
             Copy !setfacecam
           </button>
-          <button id="copy-redeem" type="button" class={BTN}>
+          <button id="copy-redeem" type="button" class="editor-btn">
             Copy for redeem
           </button>
         </div>
@@ -74,29 +71,26 @@ const BTN =
       {STYLES.map((style) => (
         <div class="flex flex-wrap gap-3" data-fields={style.key} hidden>
           {style.slots.map((slot) => (
-            <label class="flex min-w-[200px] flex-1 flex-col gap-1 text-xs leading-4 text-neutral-400">
+            <label class="editor-label min-w-50 flex-1">
               {slot.required ? slot.label : `${slot.label} (optional)`}
               <input
                 type="text"
                 data-slot={slot.key}
                 maxlength={slot.max}
                 autocomplete="off"
-                class="h-[34px] rounded border border-neutral-600 bg-neutral-800 px-2 text-[13px] text-white"
+                class="editor-input"
               />
             </label>
           ))}
         </div>
       ))}
-      <p
-        id="status"
-        aria-live="polite"
-        class="min-h-[16px] font-mono text-xs leading-4 wrap-anywhere text-neutral-400"
-      ></p>
+      <p id="status" aria-live="polite" class="editor-status"></p>
     </section>
   </div>
 </SiteBase>
 
 <script>
+  import { wireCopyButton } from '../../lib/copyButton';
   import {
     argsText,
     cleanText,
@@ -176,22 +170,16 @@ const BTN =
   };
 
   // ---- Copy ----
-  const wireCopy = (id: string, textOf: (args: string) => string) => {
-    const button = document.querySelector<HTMLButtonElement>(id);
-    const label = button?.textContent ?? '';
-    button?.addEventListener('click', async () => {
-      const style = currentStyle();
-      const copied = await navigator.clipboard
-        .writeText(textOf(argsText(style, textsOf(style))))
-        .then(() => true)
-        .catch(() => false);
-      button.textContent = copied ? 'Copied!' : 'Copy failed';
-      setTimeout(() => (button.textContent = label), 1500);
-    });
+  const currentArgs = () => {
+    const style = currentStyle();
+    return argsText(style, textsOf(style));
   };
 
-  wireCopy('#copy-command', (args) => `!setfacecam ${args}`);
-  wireCopy('#copy-redeem', (args) => args);
+  copyButtons.forEach((button) =>
+    wireCopyButton(button, () =>
+      button.id === 'copy-command' ? `!setfacecam ${currentArgs()}` : currentArgs()
+    )
+  );
   all('input').forEach((input) => input.addEventListener('input', change));
   readUrl();
   render();

@@ -8,24 +8,28 @@ import { SITE_TITLE } from '../consts';
 interface Props {
   /** Goes before the site's name in the page title. */
   title?: string;
-  /** Keeps the footer at the bottom of the window. */
-  fixedFooter?: boolean;
+  description?: string;
+  /** Room for an editor's preview, in place of a column of text. */
+  wide?: boolean;
 }
 
-const { title, fixedFooter = false } = Astro.props;
+const { title, description, wide = false } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title && `${title} | ${SITE_TITLE}`} />
+    <BaseHead title={title && `${title} | ${SITE_TITLE}`} description={description} />
+    <slot name="head" />
   </head>
-  <body>
+  <body class="flex min-h-dvh flex-col">
     <NightBackground />
     <Header />
-    <main class="px-2 sm:px-8 py-6 flex justify-center">
-      <slot />
+    <main class="flex grow justify-center px-2 py-6 sm:px-8">
+      <div class:list={['w-full min-w-0', wide ? 'max-w-275' : 'max-w-[70ch]']}>
+        <slot />
+      </div>
     </main>
-    <Footer className={fixedFooter ? 'fixed bottom-0 left-0 right-0' : undefined} />
+    <Footer />
   </body>
 </html>

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "timestamp": "2025-02-01T20:00:00.000Z",
+    "username": "zeldaFan42",
+    "text": "ff0000,0000ff",
+    "size": 80,
+    "speed": 0
+  },
+  {
+    "id": 2,
+    "timestamp": "2025-05-10T21:30:00.000Z",
+    "username": "aardvark_andy",
+    "text": "FF5E5B,ffb400,3a0ca3"
+  },
+  {
+    "id": 3,
+    "timestamp": "2025-06-01T21:30:00.000Z",
+    "username": "KorokCollector",
+    "text": "not,colors"
+  }
+]

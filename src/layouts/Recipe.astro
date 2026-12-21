@@ -10,23 +10,21 @@ const { title, pubDate, updatedDate, suitableForDiet } = Astro.props;
 
 <SiteBase title={title}>
   <article
-    class="prose bg-white shadow-md rounded-lg p-6"
+    class="prose mx-auto rounded-lg bg-white p-6 shadow-md"
     itemscope
     itemtype="https://schema.org/Recipe"
   >
-    <div class="text-center">
-      <h1 class="text-4xl font-bold m-0! mb-2!" itemprop="name">
+    <header class="text-center">
+      <h1 class="mt-0! mb-2! text-4xl font-bold" itemprop="name">
         {title}
       </h1>
-      <div class="mb-[0.5em]">
-        <FormattedDate date={pubDate} itemprop="datePublished" />
-        {updatedDate && (
-          <div class="italic">
-            Last updated on <FormattedDate date={updatedDate} />
-          </div>
-        )}
-      </div>
-    </div>
+      <FormattedDate date={pubDate} itemprop="datePublished" />
+      {updatedDate && (
+        <div class="italic">
+          Last updated on <FormattedDate date={updatedDate} />
+        </div>
+      )}
+    </header>
     <hr class="my-6!" />
     <div>
       <slot />

@@ -2,20 +2,14 @@
 import SocialLink from './SocialLink.astro';
 import { SOCIALS } from '../consts';
 
-type Props = {
-  className?: string;
-};
-
-const { className } = Astro.props;
-
-const today = new Date();
+const year = new Date().getFullYear();
 ---
 
-<footer class:list={['p-4 flex flex-col items-center gap-2 text-white', className]}>
-  &copy; {today.getFullYear()} mr1upmachine. All rights reserved.
+<footer class="flex flex-col items-center gap-2 p-4 text-white">
+  <p>&copy; {year} mr1upmachine. All rights reserved.</p>
   <div class="flex justify-center gap-4">
-    {SOCIALS.map(({ icon, brandColor, srText, url }) => (
-      <SocialLink icon={icon} brandColor={brandColor} srText={srText} url={url} />
+    {SOCIALS.map((social) => (
+      <SocialLink {...social} />
     ))}
   </div>
 </footer>

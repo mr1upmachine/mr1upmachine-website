@@ -1,7 +1,16 @@
 ---
-const classlist = Astro.props.class ?? '';
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
 ---
 
-<code class={'p-1 bg-gray-200 text-gray-800 rounded-md font-mono text-sm ' + classlist}>
+<code
+  class:list={[
+    'rounded-md bg-gray-200 p-1 font-mono text-sm text-gray-800 whitespace-nowrap',
+    className,
+  ]}
+>
   <slot />
 </code>

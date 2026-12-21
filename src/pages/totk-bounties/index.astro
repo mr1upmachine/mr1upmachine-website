@@ -1,48 +1,52 @@
 ---
-export const prerender = false;
 import { env } from 'cloudflare:workers';
-import SiteBase from '../../components/SiteBase.astro';
-import LocalTime from '../../components/LocalTime.astro';
 import InlineCode from '../../components/InlineCode.astro';
+import LocalTime from '../../components/LocalTime.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SiteBase from '../../components/SiteBase.astro';
 import TotkIcon from '../../components/TotkIcon.astro';
 import TotkLinks from '../../components/TotkLinks.astro';
 import { twitchUrl } from '../../lib/twitch';
-import { type BountySnapshot, typeStyle } from '../../lib/totkBounties';
+import { type BountySnapshot, countText, percent, typeStyle } from '../../lib/totkBounties';
+
+export const prerender = false;
 
 const snapshot = await env.LISTS.get<BountySnapshot>('stream_totk_bounties', 'json');
+const { types = [], items = [], board = [], queue = [] } = snapshot ?? {};
 
-const types = snapshot?.types ?? [];
-const items = snapshot?.items ?? [];
-const board = snapshot?.board ?? [];
-const queue = snapshot?.queue ?? [];
-
-const progress = types.map((t) => {
-  const ofType = items.filter((i) => i.type === t.type);
-  const done = ofType.filter((i) => i.done).length;
-  return { ...t, ...typeStyle(t.type), done, total: ofType.length };
+const progress = types.map((type) => {
+  const ofType = items.filter((item) => item.type === type.type);
+  return {
+    ...type,
+    color: typeStyle(type.type).color,
+    done: ofType.filter((item) => item.done).length,
+    total: ofType.length,
+  };
 });
-const totalDone = items.filter((i) => i.done).length;
-const pct = (done: number, total: number) => (total === 0 ? 0 : Math.round((done / total) * 100));
+const totalDone = items.filter((item) => item.done).length;
+const tickets = [
+  ...board.map((ticket) => ({ ...ticket, queued: false })),
+  ...queue.map((ticket) => ({ ...ticket, queued: true })),
+];
 
 const labelOf = (type: string) => types.find((t) => t.type === type)?.label ?? type;
-const remaining = items.length - totalDone;
 ---
 
-<SiteBase>
-  <section class="w-full max-w-[70ch] space-y-6">
-    <header class="card py-4">
-      <h1 class="text-2xl font-bold">Tears of the Kingdom Bounties</h1>
-      <p class="mt-2 text-sm">
-        Everything left for TotK 100%, plus the bounties chat has posted. Post one with the{' '}
-        <InlineCode>Post a bounty</InlineCode> channel point redeem by naming a shrine, Compendium
-        entry, cave, and more.
-      </p>
+<SiteBase
+  title="TotK bounties"
+  description="Everything left for Tears of the Kingdom 100%, and the bounties chat has posted"
+>
+  <div class="space-y-6">
+    <PageHeader title="Tears of the Kingdom Bounties">
+      Everything left for TotK 100%, plus the bounties chat has posted. Post one with the{' '}
+      <InlineCode>Post a bounty</InlineCode> channel point redeem by naming a shrine, Compendium
+      entry, cave, and more.
       {snapshot && (
-        <p class="mt-2 text-xs text-neutral-500">
+        <span class="mt-2 block text-xs text-neutral-500">
           Updated <LocalTime iso={snapshot.updatedAt} />
-        </p>
+        </span>
       )}
-    </header>
+    </PageHeader>
 
     {!snapshot ? (
       <p class="card">No bounty data yet. Check back after the next stream!</p>
@@ -52,7 +56,7 @@ const remaining = items.length - totalDone;
           <div class="mb-3 flex items-baseline justify-between gap-2">
             <h2 class="text-xl font-bold">Progress</h2>
             <span class="text-sm text-neutral-500 tabular-nums">
-              {totalDone}/{items.length} ({pct(totalDone, items.length)}%)
+              {totalDone}/{items.length} ({percent(totalDone, items.length)}%)
             </span>
           </div>
           <ul class="grid gap-3 sm:grid-cols-2">
@@ -66,7 +70,7 @@ const remaining = items.length - totalDone;
                   </span>
                 </div>
                 <div
-                  class="h-2 rounded-full bg-neutral-200 overflow-hidden"
+                  class="h-2 overflow-hidden rounded-full bg-neutral-200"
                   role="progressbar"
                   aria-label={`${p.plural} completed`}
                   aria-valuemin={0}
@@ -75,7 +79,7 @@ const remaining = items.length - totalDone;
                 >
                   <div
                     class="h-full rounded-full"
-                    style={{ width: `${pct(p.done, p.total)}%`, backgroundColor: p.color }}
+                    style={{ width: `${percent(p.done, p.total)}%`, backgroundColor: p.color }}
                   />
                 </div>
               </li>
@@ -89,46 +93,43 @@ const remaining = items.length - totalDone;
             <p class="text-base text-neutral-500">No bounties posted right now.</p>
           ) : (
             <ul class="flex flex-col gap-2">
-              {[
-                ...board.map((t) => ({ t, queued: false })),
-                ...queue.map((t) => ({ t, queued: true })),
-              ].map(({ t, queued }) => {
-                const s = typeStyle(t.type);
+              {tickets.map(({ id, type, text, user, source, queued }) => {
+                const { color } = typeStyle(type);
                 return (
                   <li
                     class:list={[
                       'flex items-center gap-3 rounded-md border px-3 py-2',
                       queued ? 'border-dashed border-neutral-300' : 'border-neutral-200',
                     ]}
-                    style={{ borderLeft: `4px solid ${s.color}` }}
+                    style={{ borderLeft: `4px solid ${color}` }}
                   >
-                    <TotkIcon type={t.type} size={36} />
+                    <TotkIcon type={type} size={36} />
                     <span class="min-w-0 flex-1">
                       <span
-                        class="block text-xs font-bold uppercase tracking-wider"
-                        style={{ color: s.color }}
+                        class="block text-xs font-bold tracking-wider uppercase"
+                        style={{ color }}
                       >
-                        {labelOf(t.type)}
+                        {labelOf(type)}
                         {queued && <span class="ml-1 text-neutral-500">· queued</span>}
                       </span>
-                      <span class="block font-bold">{t.text}</span>
+                      <span class="block font-bold wrap-anywhere">{text}</span>
                     </span>
-                    <span class="shrink-0 text-end text-sm text-neutral-500">
-                      {t.source === 'chat' ? (
+                    <span class="min-w-0 text-end text-sm text-neutral-500">
+                      {source === 'chat' ? (
                         <a
-                          class="link-subtitle"
-                          href={twitchUrl(t.user)}
+                          class="link-subtitle wrap-anywhere"
+                          href={twitchUrl(user)}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          @{t.user}
+                          @{user}
                         </a>
                       ) : (
                         <span>Random</span>
                       )}
-                      <span class="block text-xs">#{t.id}</span>
+                      <span class="block text-xs">#{id}</span>
                     </span>
-                    <TotkLinks type={t.type} text={t.text} />
+                    <TotkLinks type={type} text={text} />
                   </li>
                 );
               })}
@@ -146,17 +147,13 @@ const remaining = items.length - totalDone;
               type="search"
               placeholder="Search…"
               autocomplete="off"
-              class="min-w-0 flex-1 basis-full sm:basis-0 rounded-md border border-neutral-300 bg-white px-3 py-2"
+              class="field min-w-0 flex-1 basis-full sm:basis-0"
               data-search
             />
             <label for="bounty-type" class="sr-only">
               Type
             </label>
-            <select
-              id="bounty-type"
-              class="rounded-md border border-neutral-300 bg-white px-3 py-2"
-              data-type-filter
-            >
+            <select id="bounty-type" class="field" data-type-filter>
               <option value="">All types</option>
               {types.map((t) => (
                 <option value={t.type}>{t.plural}</option>
@@ -165,11 +162,7 @@ const remaining = items.length - totalDone;
             <label for="bounty-status" class="sr-only">
               Status
             </label>
-            <select
-              id="bounty-status"
-              class="rounded-md border border-neutral-300 bg-white px-3 py-2"
-              data-status-filter
-            >
+            <select id="bounty-status" class="field" data-status-filter>
               <option value="open" selected>
                 Remaining
               </option>
@@ -179,27 +172,30 @@ const remaining = items.length - totalDone;
           </div>
 
           <p class="mb-2 text-sm text-neutral-400" aria-live="polite" data-count>
-            {remaining} remaining
+            {countText(items.length - totalDone, 'open')}
           </p>
 
           <ul class="flex flex-col gap-1" data-items>
-            {items.map((i) => {
-              return (
-                <li
-                  class:list={['card flex items-center gap-3 py-1.5 text-base', i.done && 'hidden']}
-                  data-type={i.type}
-                  data-done={i.done ? 'true' : 'false'}
-                  data-search-text={`#${i.id} ${i.text} ${labelOf(i.type)}`.toLowerCase()}
+            {items.map(({ id, type, text, done }) => (
+              <li
+                class:list={['card flex items-center gap-3 py-1.5 text-base', done && 'hidden']}
+                data-type={type}
+                data-done={String(done)}
+                data-search-text={`#${id} ${text} ${labelOf(type)}`.toLowerCase()}
+              >
+                <TotkIcon type={type} size={24} />
+                <span
+                  class:list={[
+                    'min-w-0 flex-1 wrap-anywhere',
+                    done && 'text-neutral-400 line-through',
+                  ]}
                 >
-                  <TotkIcon type={i.type} size={24} />
-                  <span class:list={['flex-1 min-w-0', i.done && 'line-through text-neutral-400']}>
-                    {i.text}
-                  </span>
-                  <span class="shrink-0 text-xs text-neutral-500 tabular-nums">#{i.id}</span>
-                  <TotkLinks type={i.type} text={i.text} />
-                </li>
-              );
-            })}
+                  {text}
+                </span>
+                <span class="shrink-0 text-xs text-neutral-500 tabular-nums">#{id}</span>
+                <TotkLinks type={type} text={text} />
+              </li>
+            ))}
           </ul>
 
           <p class="card hidden" data-no-results>
@@ -208,44 +204,39 @@ const remaining = items.length - totalDone;
         </section>
       </>
     )}
-  </section>
+  </div>
 </SiteBase>
 
 <script>
+  import { countText, matchesFilter } from '../../lib/totkBounties';
+
   document.querySelectorAll<HTMLElement>('[data-bounty-list]').forEach((root) => {
     const search = root.querySelector<HTMLInputElement>('[data-search]');
     // Cast because the Workers runtime types redeclare Element, which <select> elements don't fit
     const typeFilter = root.querySelector('[data-type-filter]') as HTMLSelectElement | null;
     const statusFilter = root.querySelector('[data-status-filter]') as HTMLSelectElement | null;
-    const list = root.querySelector<HTMLUListElement>('[data-items]');
     const count = root.querySelector<HTMLElement>('[data-count]');
     const noResults = root.querySelector<HTMLElement>('[data-no-results]');
-    if (!search || !typeFilter || !statusFilter || !list || !count || !noResults) return;
+    if (!search || !typeFilter || !statusFilter || !count || !noResults) return;
 
-    const items = Array.from(list.querySelectorAll<HTMLLIElement>(':scope > li'));
-    const statusWord: Record<string, string> = {
-      open: 'remaining',
-      done: 'completed',
-      '': 'total',
-    };
+    const items = Array.from(root.querySelectorAll<HTMLLIElement>('[data-items] > li'), (el) => ({
+      el,
+      type: el.dataset.type ?? '',
+      done: el.dataset.done === 'true',
+      searchText: el.dataset.searchText ?? '',
+    }));
 
     const update = () => {
-      const query = search.value.trim().toLowerCase();
-      const type = typeFilter.value;
-      const status = statusFilter.value;
-      let visible = 0;
+      const filter = {
+        query: search.value.trim().toLowerCase(),
+        type: typeFilter.value,
+        status: statusFilter.value,
+      };
+      const visible = items.filter((item) => matchesFilter(item, filter));
 
-      for (const item of items) {
-        const match =
-          (!type || item.dataset.type === type) &&
-          (!status || (status === 'done') === (item.dataset.done === 'true')) &&
-          (!query || (item.dataset.searchText ?? '').includes(query));
-        item.classList.toggle('hidden', !match);
-        if (match) visible++;
-      }
-
-      count.textContent = `${visible} ${statusWord[status] ?? 'total'}`;
-      noResults.classList.toggle('hidden', visible > 0);
+      items.forEach((item) => item.el.classList.toggle('hidden', !visible.includes(item)));
+      count.textContent = countText(visible.length, filter.status);
+      noResults.classList.toggle('hidden', visible.length > 0);
     };
 
     search.addEventListener('input', update);
