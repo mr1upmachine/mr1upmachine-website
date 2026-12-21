@@ -1,4 +1,6 @@
 ---
+export const prerender = false;
+import PaletteHistory from '../../components/PaletteHistory.astro';
 import SiteBase from '../../components/SiteBase.astro';
 ---
 
@@ -7,7 +9,10 @@ import SiteBase from '../../components/SiteBase.astro';
     <header class="card py-4">
       <h3 class="text-2xl font-bold">Palette editor</h3>
       <p class="mt-2 text-sm">
-        Pick colors, size and speed, then copy the text and paste it into chat.
+        Pick colors, size and speed, then copy the text and paste it into chat.{' '}
+        <a class="link" href="#past-palettes">
+          See past palettes
+        </a>
       </p>
     </header>
 
@@ -79,11 +84,13 @@ import SiteBase from '../../components/SiteBase.astro';
         class="min-h-[16px] self-end font-mono text-xs leading-4 text-neutral-400"
       ></p>
     </section>
+
+    <PaletteHistory />
   </div>
 
   <script is:inline>
     (() => {
-      // ---- Constants (match the stream overlay page) ----
+      // ---- Constants (match the stream overlay page and src/lib/paletteTiles.ts) ----
       const REF_W = 2560;
       const REF_H = 1440;
       const MIN_SIZE = 16;
