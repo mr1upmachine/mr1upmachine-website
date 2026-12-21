@@ -1,5 +1,7 @@
 ---
+export const prerender = false;
 import PageHeader from '../../components/PageHeader.astro';
+import PaletteHistory from '../../components/PaletteHistory.astro';
 import SiteBase from '../../components/SiteBase.astro';
 import { REF_HEIGHT, REF_WIDTH } from '../../lib/palette';
 ---
@@ -11,7 +13,10 @@ import { REF_HEIGHT, REF_WIDTH } from '../../lib/palette';
 >
   <div class="flex flex-col gap-3">
     <PageHeader title="Palette editor">
-      Pick colors, size and speed, then copy the text and paste it into chat.
+      Pick colors, size and speed, then copy the text and paste it into chat.{' '}
+      <a class="link" href="#past-palettes">
+        See past palettes
+      </a>
     </PageHeader>
 
     <div class="aspect-video overflow-hidden rounded-lg border border-neutral-700 bg-black">
@@ -75,6 +80,8 @@ import { REF_HEIGHT, REF_WIDTH } from '../../lib/palette';
       </div>
       <p id="status" aria-live="polite" class="editor-status self-end"></p>
     </section>
+
+    <PaletteHistory />
   </div>
 
   <template id="color-item">

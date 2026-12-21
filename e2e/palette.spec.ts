@@ -112,7 +112,9 @@ test('copies the command and the redeem text', async ({ page, context }) => {
   await page.goto('/palette?colors=ff0000,0000ff&size=80&speed=2');
   const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
 
-  const command = page.getByRole('button', { name: 'Copy !setpalette' });
+  const command = page
+    .getByRole('region', { name: 'Palette settings' })
+    .getByRole('button', { name: 'Copy !setpalette' });
   await command.click();
   await expect(page.getByRole('button', { name: 'Copied!' })).toBeVisible();
   expect(await clipboard()).toBe('!setpalette ff0000 0000ff size=80 speed=2');
@@ -121,4 +123,47 @@ test('copies the command and the redeem text', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Copy for redeem' }).click();
   await expect(page.getByRole('button', { name: 'Copied!' })).toBeVisible();
   expect(await clipboard()).toBe('ff0000 0000ff size=80 speed=2');
+});
+
+test('lists the past palettes that can be read, newest first', async ({ page }) => {
+  await page.goto('/palette');
+  const past = page.locator('#past-palettes li');
+  await expect(past).toHaveCount(2);
+  await expect(past.nth(0)).toContainText('#ff5e5b #ffb400 #3a0ca3');
+  await expect(past.nth(0)).toContainText('@aardvark_andy');
+  await expect(past.nth(1)).toContainText('#ff0000 #0000ff');
+});
+
+test('opens a past palette in the editor', async ({ page }) => {
+  await page.goto('/palette');
+  await page.getByRole('link', { name: 'Open #ff0000, #0000ff in the palette editor' }).click();
+  await expect(page.getByLabel('Tile size')).toHaveValue('80');
+  await expect(page.getByLabel('Speed')).toHaveValue('0');
+  await expectHexes(page, ['ff0000', '0000ff']);
+});
+
+test('draws a past palette as the editor does', async ({ page }) => {
+  await page.goto('/palette');
+  const corners = await page
+    .locator('#past-palettes canvas[data-colors="ff0000,0000ff"]')
+    .evaluate((canvas: HTMLCanvasElement) =>
+      [
+        [canvas.width - 1, 0],
+        [0, canvas.height - 1],
+      ].map(([x, y]) => [...(canvas.getContext('2d')?.getImageData(x, y, 1, 1).data ?? [])])
+    );
+  expect(corners).toEqual([
+    [255, 0, 0, 255],
+    [255, 0, 0, 255],
+  ]);
+});
+
+test('copies a past palette as a command', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/palette');
+  await page.locator('#past-palettes li').nth(1).getByRole('button').click();
+  await expect(page.getByRole('button', { name: 'Copied!' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    '!setpalette ff0000 0000ff size=80 speed=0'
+  );
 });

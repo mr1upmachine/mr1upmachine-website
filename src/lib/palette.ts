@@ -103,16 +103,18 @@ export const toRgb = (hex: string): Rgb => [
 ];
 
 /** The color at a point in the cycle: a blend of its two neighbours, wrapping round to the first. */
-export const colorAt = (colors: readonly Rgb[], phase: number): string => {
+export const blendAt = (colors: readonly Rgb[], phase: number): Rgb => {
   const position = wrap(phase) * colors.length;
   const index = Math.floor(position);
   const from = colors[index % colors.length];
   const to = colors[(index + 1) % colors.length];
-  const blended = from.map((channel, k) =>
-    Math.round(channel + (to[k] - channel) * (position - index))
-  );
-  return `rgb(${blended.join(',')})`;
+  const blend = (k: 0 | 1 | 2) => Math.round(from[k] + (to[k] - from[k]) * (position - index));
+  return [blend(0), blend(1), blend(2)];
 };
+
+/** The same, as a CSS color. */
+export const colorAt = (colors: readonly Rgb[], phase: number): string =>
+  `rgb(${blendAt(colors, phase).join(',')})`;
 
 /** Where the cycle is after some milliseconds. It adds up, so changing speed never jumps. */
 export const advance = (phase: number, milliseconds: number, speed: number): number =>

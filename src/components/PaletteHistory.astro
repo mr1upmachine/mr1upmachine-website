@@ -1,0 +1,82 @@
+---
+import { env } from 'cloudflare:workers';
+import LocalTime from './LocalTime.astro';
+import { twitchUrl } from '../lib/twitch';
+import { commandText, editorUrl, toHistory, type PaletteEntry } from '../lib/paletteHistory';
+import { tileGrid } from '../lib/paletteTiles';
+
+const palettes = toHistory(
+  (await env.LISTS.get<PaletteEntry[]>('stream_palettes', 'json')) ?? []
+).map((palette) => ({ ...palette, grid: tileGrid(palette.size) }));
+---
+
+<section id="past-palettes" class="mt-6 flex flex-col gap-3">
+  <header class="card py-4">
+    <h2 class="text-2xl font-bold">Past palettes</h2>
+    <p class="mt-2 text-sm">
+      Palettes chat has put behind the stream. Click one to open it in the editor.
+    </p>
+  </header>
+
+  {palettes.length === 0 ? (
+    <p class="card">No palettes yet. Check back after the next stream!</p>
+  ) : (
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {palettes.map((palette) => (
+        <li class="card flex flex-col gap-2">
+          <a
+            href={editorUrl(palette)}
+            aria-label={`Open ${palette.colors.map((color) => `#${color}`).join(', ')} in the palette editor`}
+            class="relative block aspect-video overflow-hidden rounded-md hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+          >
+            <canvas
+              width={palette.grid.columns}
+              height={palette.grid.rows}
+              data-colors={palette.colors.join(',')}
+              class="absolute top-1/2 left-1/2 max-w-none -translate-1/2 [image-rendering:pixelated]"
+              style={{ width: `${palette.grid.width}%`, height: `${palette.grid.height}%` }}
+            />
+          </a>
+          <p class="font-mono text-xs wrap-anywhere text-neutral-500">
+            {palette.colors.map((color) => `#${color}`).join(' ')}
+          </p>
+          <div class="mt-auto flex items-end justify-between gap-2 text-neutral-500">
+            <div class="min-w-0">
+              {palette.username && (
+                <a
+                  class="link-subtitle block truncate text-sm"
+                  href={twitchUrl(palette.username)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  @{palette.username}
+                </a>
+              )}
+              <span class="block text-xs">
+                <LocalTime iso={palette.timestamp} />
+              </span>
+            </div>
+            <button type="button" data-copy={commandText(palette)} class="editor-btn shrink-0">
+              Copy !setpalette
+            </button>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>
+
+<script>
+  import { wireCopyButton } from '../lib/copyButton';
+  import { tilePixels } from '../lib/paletteTiles';
+
+  document.querySelectorAll<HTMLCanvasElement>('canvas[data-colors]').forEach((canvas) => {
+    const { width, height, dataset } = canvas;
+    const pixels = tilePixels((dataset.colors ?? '').split(','), width, height);
+    canvas.getContext('2d')?.putImageData(new ImageData(pixels, width, height), 0, 0);
+  });
+
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-copy]')
+    .forEach((button) => wireCopyButton(button, () => button.dataset.copy ?? ''));
+</script>
