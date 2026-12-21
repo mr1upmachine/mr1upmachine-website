@@ -120,7 +120,10 @@ test('copies the command and the redeem text', async ({ page, context }) => {
   expect(await clipboard()).toBe('!setpalette ff0000 0000ff size=80 speed=2');
   await expect(command).toBeVisible(); // its label comes back
 
-  await page.getByRole('button', { name: 'Copy for redeem' }).click();
+  await page
+    .getByRole('region', { name: 'Palette settings' })
+    .getByRole('button', { name: 'Copy for redeem' })
+    .click();
   await expect(page.getByRole('button', { name: 'Copied!' })).toBeVisible();
   expect(await clipboard()).toBe('ff0000 0000ff size=80 speed=2');
 });
@@ -158,12 +161,17 @@ test('draws a past palette as the editor does', async ({ page }) => {
   ]);
 });
 
-test('copies a past palette as a command', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/palette');
-  await page.locator('#past-palettes li').nth(1).getByRole('button').click();
-  await expect(page.getByRole('button', { name: 'Copied!' })).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    '!setpalette ff0000 0000ff size=80 speed=0'
-  );
-});
+for (const [name, copied] of [
+  ['Copy !setpalette', '!setpalette ff0000 0000ff size=80 speed=0'],
+  ['Copy for redeem', 'ff0000 0000ff size=80 speed=0'],
+] as const) {
+  test(`copies a past palette with "${name}"`, async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/palette');
+    const past = page.locator('#past-palettes li').nth(1);
+    await past.getByRole('button', { name }).click();
+    await expect(past.getByRole('button', { name: 'Copied!' })).toHaveText('\u2713');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(copied);
+    await expect(past.getByRole('button', { name })).toBeVisible(); // its icon comes back
+  });
+}

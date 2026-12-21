@@ -48,6 +48,10 @@
     @apply enabled:hover:bg-neutral-600 disabled:cursor-default disabled:opacity-40;
   }
 
+  .editor-btn-icon {
+    @apply inline-flex w-8.5 items-center justify-center px-0;
+  }
+
   .editor-status {
     @apply min-h-4 font-mono text-xs leading-4 wrap-anywhere text-neutral-400;
   }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { commandText, editorUrl, toHistory, type PastPalette } from './paletteHistory';
+import { commandText, editorUrl, redeemText, toHistory, type PastPalette } from './paletteHistory';
 
 const entry = (text: string, rest = {}) => ({
   timestamp: '2025-01-01T00:00:00.000Z',
@@ -66,6 +66,17 @@ describe('commandText', () => {
     [{ size: 80, speed: -2 }, '!setpalette ff0000 0000ff size=80 speed=-2'],
   ])('%j -> %j', (rest, text) => {
     expect(commandText(past(rest))).toBe(text);
+  });
+});
+
+describe('redeemText', () => {
+  it.each([
+    [{}, 'ff0000 0000ff'],
+    [{ size: 80 }, 'ff0000 0000ff size=80'],
+    [{ speed: 0 }, 'ff0000 0000ff speed=0'],
+    [{ size: 80, speed: -2 }, 'ff0000 0000ff size=80 speed=-2'],
+  ])('%j -> %j', (rest, text) => {
+    expect(redeemText(past(rest))).toBe(text);
   });
 });
 

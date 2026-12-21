@@ -1,8 +1,16 @@
 ---
 import { env } from 'cloudflare:workers';
+import { faGift, faTerminal } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import LocalTime from './LocalTime.astro';
 import { twitchUrl } from '../lib/twitch';
-import { commandText, editorUrl, toHistory, type PaletteEntry } from '../lib/paletteHistory';
+import {
+  commandText,
+  editorUrl,
+  redeemText,
+  toHistory,
+  type PaletteEntry,
+} from '../lib/paletteHistory';
 import { tileGrid } from '../lib/paletteTiles';
 
 const palettes = toHistory(
@@ -14,7 +22,8 @@ const palettes = toHistory(
   <header class="card py-4">
     <h2 class="text-2xl font-bold">Past palettes</h2>
     <p class="mt-2 text-sm">
-      Palettes chat has put behind the stream. Click one to open it in the editor.
+      Palettes chat has put behind the stream. Click one to open it in the editor, or copy it as a
+      command or as the text for the redeem.
     </p>
   </header>
 
@@ -56,9 +65,24 @@ const palettes = toHistory(
                 <LocalTime iso={palette.timestamp} />
               </span>
             </div>
-            <button type="button" data-copy={commandText(palette)} class="editor-btn shrink-0">
-              Copy !setpalette
-            </button>
+            <div class="flex shrink-0 gap-2">
+              <button
+                type="button"
+                data-copy={commandText(palette)}
+                aria-label="Copy !setpalette"
+                class="editor-btn editor-btn-icon"
+              >
+                <FontAwesomeIcon icon={faTerminal} height="16px" width="16px" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                data-copy={redeemText(palette)}
+                aria-label="Copy for redeem"
+                class="editor-btn editor-btn-icon"
+              >
+                <FontAwesomeIcon icon={faGift} height="16px" width="16px" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </li>
       ))}
