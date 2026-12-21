@@ -99,8 +99,10 @@
   border: 0.9cqh solid #3b2210;
   background: rgb(140 84 30 / 0.25);
 }
+/* Rye has one weight: a stroke in the ink's colour thickens it. */
 .wanted p {
   color: #3b2210;
+  -webkit-text-stroke: 0.03em #3b2210;
 }
 .wanted .title {
   top: 0.5cqh;
