@@ -1,8 +1,9 @@
 ---
 import { env } from 'cloudflare:workers';
-import TwitchMentionText from './TwitchMentionText.astro';
 import LocalTime from './LocalTime.astro';
-import { sortEntries, type SortKey } from '../lib/streamSort';
+import PageHeader from './PageHeader.astro';
+import TwitchMentionText from './TwitchMentionText.astro';
+import { countText, sortEntries, type SortKey } from '../lib/streamList';
 import { twitchUrl } from '../lib/twitch';
 
 type Entry = { id?: number; timestamp: string; username: string; text: string };
@@ -40,92 +41,79 @@ const searchId = `${kvKey}-search`;
 const sortId = `${kvKey}-sort`;
 ---
 
-<section class="space-y-6">
-  <header class="card py-4">
-    <h3 class="text-2xl font-bold">{headerText}</h3>
-    {subheaderText && <p class="mt-2 text-sm">{subheaderText}</p>}
-  </header>
-  <div class="w-full max-w-[70ch]" data-stream-list>
-    {entries.length === 0 ? (
-      <p class="card stream-list-empty">{emptyMessage}</p>
-    ) : (
-      <>
-        <div class="mb-4 flex flex-wrap gap-2">
-          <label for={searchId} class="sr-only">
-            Search
-          </label>
-          <input
-            id={searchId}
-            type="search"
-            placeholder="Search…"
-            autocomplete="off"
-            class="min-w-0 flex-1 rounded-md border border-neutral-300 bg-white px-3 py-2"
-            data-search
-          />
-          <label for={sortId} class="sr-only">
-            Sort
-          </label>
-          <select
-            id={sortId}
-            class="rounded-md border border-neutral-300 bg-white px-3 py-2"
-            data-sort
-          >
-            {sortOptions.map((o) => (
-              <option value={o.value} selected={o.value === defaultSort}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <p class="mb-2 text-sm text-neutral-400" aria-live="polite" data-count>
-          {entries.length} entries
-        </p>
-
-        <ul class="stream-list flex flex-col gap-2" data-items>
-          {entries.map((e) => (
-            <li
-              class="card flex justify-between gap-3"
-              data-timestamp={e.time}
-              data-username={e.username.toLowerCase()}
-              data-text={e.text}
-              data-search-text={`${e.id ?? ''} ${e.text} ${e.username}`.toLowerCase()}
-            >
-              <span class="flex items-center">
-                <span>
-                  <TwitchMentionText text={e.text} />
-                </span>
-              </span>
-              <span class="shrink-0 flex flex-col justify-end items-end text-end text-neutral-500 select-none">
-                <span class="text-sm">
-                  <a
-                    class="ml-1 link-subtitle"
-                    href={twitchUrl(e.username)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    @{e.username}
-                  </a>
-                </span>
-                <span class="ml-1 text-xs">
-                  <LocalTime iso={e.timestamp} />
-                  {e.id !== undefined && <span class="ml-2">#{e.id} </span>}
-                </span>
-              </span>
-            </li>
+<section class="space-y-6" data-stream-list>
+  <PageHeader title={headerText}>{subheaderText}</PageHeader>
+  {entries.length === 0 ? (
+    <p class="card">{emptyMessage}</p>
+  ) : (
+    <div>
+      <div class="mb-4 flex flex-wrap gap-2">
+        <label for={searchId} class="sr-only">
+          Search
+        </label>
+        <input
+          id={searchId}
+          type="search"
+          placeholder="Search…"
+          autocomplete="off"
+          class="field min-w-0 flex-1"
+          data-search
+        />
+        <label for={sortId} class="sr-only">
+          Sort
+        </label>
+        <select id={sortId} class="field" data-sort>
+          {sortOptions.map(({ value, label }) => (
+            <option value={value} selected={value === defaultSort}>
+              {label}
+            </option>
           ))}
-        </ul>
+        </select>
+      </div>
 
-        <p class="card hidden" data-no-results>
-          No matches.
-        </p>
-      </>
-    )}
-  </div>
+      <p class="mb-2 text-sm text-neutral-400" aria-live="polite" data-count>
+        {countText(entries.length, entries.length, false)}
+      </p>
+
+      <ul class="flex flex-col gap-2" data-items>
+        {entries.map(({ id, text, time, timestamp, username }) => (
+          <li
+            class="card flex justify-between gap-3"
+            data-timestamp={time}
+            data-username={username}
+            data-text={text}
+            data-search-text={`${id ?? ''} ${text} ${username}`.toLowerCase()}
+          >
+            <span class="min-w-0 self-center wrap-anywhere">
+              <TwitchMentionText text={text} />
+            </span>
+            <span class="flex shrink-0 flex-col items-end justify-end text-neutral-500 select-none">
+              <a
+                class="link-subtitle text-sm"
+                href={twitchUrl(username)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @{username}
+              </a>
+              <span class="text-xs">
+                <LocalTime iso={timestamp} />
+                {id !== undefined && <span class="ml-2">#{id}</span>}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <p class="card hidden" data-no-results>
+        No matches.
+      </p>
+    </div>
+  )}
 </section>
 
 <script>
-  import { sortEntries } from '../lib/streamSort';
+  import { countText, sortEntries } from '../lib/streamList';
 
   document.querySelectorAll<HTMLElement>('[data-stream-list]').forEach((root) => {
     const search = root.querySelector<HTMLInputElement>('[data-search]');
@@ -143,19 +131,16 @@ const sortId = `${kvKey}-sort`;
       text: el.dataset.text ?? '',
       searchText: el.dataset.searchText ?? '',
     }));
-    const total = items.length;
 
     const update = () => {
       const query = search.value.trim().toLowerCase();
-      const visible = items.filter(({ searchText }) => searchText.includes(query)).length;
+      const visible = items.filter(({ searchText }) => searchText.includes(query));
 
-      items.forEach(({ el, searchText }) =>
-        el.classList.toggle('hidden', !searchText.includes(query))
-      );
+      items.forEach((item) => item.el.classList.toggle('hidden', !visible.includes(item)));
       sortEntries(items, sort.value).forEach(({ el }) => list.appendChild(el));
 
-      count.textContent = query ? `${visible} of ${total} entries` : `${total} entries`;
-      noResults.classList.toggle('hidden', visible > 0);
+      count.textContent = countText(visible.length, items.length, query !== '');
+      noResults.classList.toggle('hidden', visible.length > 0);
     };
 
     search.addEventListener('input', update);

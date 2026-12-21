@@ -3,24 +3,21 @@ import { getCollection } from 'astro:content';
 import FormattedDate from '../../components/FormattedDate.astro';
 import SiteBase from '../../components/SiteBase.astro';
 
-const posts = (await getCollection('recipe')).toSorted((a, b) =>
+const recipes = (await getCollection('recipe')).toSorted((a, b) =>
   a.data.title.localeCompare(b.data.title)
 );
 ---
 
-<SiteBase title="Recipes">
-  <section class="space-y-6 text-[#364153] basis-[65ch] max-w-[65ch]">
-    <ul>
-      {posts.map((post) => (
-        <li class="bg-white hover:opacity-85 shadow-md rounded-lg">
-          <a class="block p-2 text-center" href={`/recipes/${post.id}`}>
-            <h4 class="text-2xl font-semibold">{post.data.title}</h4>
-            <p>
-              <FormattedDate date={post.data.pubDate} />
-            </p>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
+<SiteBase title="Recipes" description="Recipes I keep coming back to">
+  <h1 class="sr-only">Recipes</h1>
+  <ul class="flex flex-col gap-2">
+    {recipes.map(({ id, data }) => (
+      <li>
+        <a class="card block text-center hover:opacity-85" href={`/recipes/${id}`}>
+          <h2 class="text-2xl font-semibold">{data.title}</h2>
+          <FormattedDate date={data.pubDate} />
+        </a>
+      </li>
+    ))}
+  </ul>
 </SiteBase>

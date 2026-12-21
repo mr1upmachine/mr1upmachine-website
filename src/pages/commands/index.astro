@@ -4,8 +4,9 @@ import ChatCommandSection from '../../components/ChatCommandSection.astro';
 import SiteBase from '../../components/SiteBase.astro';
 ---
 
-<SiteBase>
-  <section class="space-y-6 basis-[70ch] max-w-[70ch]">
+<SiteBase title="Commands" description="Every chat command on mr1upmachine's Twitch stream">
+  <h1 class="sr-only">Chat commands</h1>
+  <div class="space-y-6">
     <ChatCommandSection title="Commands" commands={ALL_COMMANDS} />
     <ChatCommandSection title="Sub Commands" badgeSrc="/sub-badge.png" commands={SUB_COMMANDS} />
     <ChatCommandSection
@@ -23,5 +24,5 @@ import SiteBase from '../../components/SiteBase.astro';
       commands={MOD_COMMANDS}
       footnote="mods can use all VIP & sub commands"
     />
-  </section>
+  </div>
 </SiteBase>

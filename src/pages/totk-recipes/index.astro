@@ -1,10 +1,11 @@
 ---
-export const prerender = false;
 import SiteBase from '../../components/SiteBase.astro';
 import StreamList from '../../components/StreamList.astro';
+
+export const prerender = false;
 ---
 
-<SiteBase>
+<SiteBase title="TotK recipes">
   <StreamList
     kvKey="stream_totk_recipes"
     headerText="All remaining TotK recipes to cook"

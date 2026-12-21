@@ -1,0 +1,27 @@
+{
+  "updatedAt": "2025-09-20T03:30:00.000Z",
+  "types": [
+    { "type": "shrine", "label": "Shrine", "plural": "Shrines" },
+    { "type": "lightroot", "label": "Lightroot", "plural": "Lightroots" },
+    { "type": "cave", "label": "Cave", "plural": "Caves" },
+    { "type": "armor", "label": "Armor", "plural": "Armor" },
+    { "type": "mystery", "label": "Mystery", "plural": "Mysteries" }
+  ],
+  "board": [
+    { "id": 2, "type": "shrine", "text": "Ukouh Shrine", "user": "zeldaFan42", "source": "chat", "postedAt": "2025-09-20T03:00:00.000Z" },
+    { "id": 4, "type": "lightroot", "text": "Gadohsi Lightroot", "user": "", "source": "roll", "postedAt": "2025-09-20T03:10:00.000Z" }
+  ],
+  "queue": [
+    { "id": 7, "type": "armor", "text": "Traveler's Sword (Pristine)", "user": "KorokCollector", "source": "chat", "postedAt": "2025-09-20T03:20:00.000Z" }
+  ],
+  "items": [
+    { "id": 1, "type": "shrine", "text": "Pondo Shrine", "done": true },
+    { "id": 2, "type": "shrine", "text": "Ukouh Shrine", "done": false },
+    { "id": 3, "type": "shrine", "text": "In-isa Shrine", "done": false },
+    { "id": 4, "type": "lightroot", "text": "Gadohsi Lightroot", "done": false },
+    { "id": 5, "type": "lightroot", "text": "Nisoij Lightroot", "done": true },
+    { "id": 6, "type": "cave", "text": "Pondside Cave", "done": false },
+    { "id": 7, "type": "armor", "text": "Traveler's Sword (Pristine)", "done": false },
+    { "id": 8, "type": "mystery", "text": "Something Nobody Has A Style For", "done": false }
+  ]
+}

@@ -1,26 +1,24 @@
 ---
-import { type IconDefinition } from '@fortawesome/free-brands-svg-icons';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-type Props = {
-  brandColor?: string;
+interface Props {
+  brandColor: string;
   icon: IconDefinition;
-  size?: string;
   srText: string;
   url: string;
-};
+}
 
-const { brandColor = 'black', icon, size = '32px', srText, url } = Astro.props;
+const { brandColor, icon, srText, url } = Astro.props;
 ---
 
-<a class="transition-colors cursor-pointer" href={url} target="_blank">
+<a class="transition-colors" href={url} target="_blank" rel="noopener noreferrer">
   <span class="sr-only">{srText}</span>
-  <FontAwesomeIcon className="text-current" height={size} icon={icon} width={size} />
+  <FontAwesomeIcon icon={icon} height="32px" width="32px" aria-hidden="true" />
 </a>
 <style define:vars={{ brandColor }}>
   a:hover,
-  a:focus,
-  a:focus-within {
+  a:focus-visible {
     color: var(--brandColor);
   }
 </style>

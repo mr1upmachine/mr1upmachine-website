@@ -1,0 +1,7 @@
+[
+  { "id": 1, "timestamp": "2025-01-05T02:15:00.000Z", "username": "Mr1upMachine", "text": "\"I meant to do that\" - Sean, falling off a cliff" },
+  { "id": 2, "timestamp": "2025-03-12T23:40:00.000Z", "username": "zeldaFan42", "text": "banana for scale, says @Mr1upMachine" },
+  { "id": 3, "timestamp": "2025-06-21T18:05:00.000Z", "username": "aardvark_andy", "text": "Chat, I have made a terrible mistake" },
+  { "id": 10, "timestamp": "2025-08-02T01:30:00.000Z", "username": "KorokCollector", "text": "10 more minutes and then bed (3 hours ago)" },
+  { "id": 11, "timestamp": "2025-09-14T20:00:00.000Z", "username": "aardvark_andy", "text": "ThisIsOneVeryLongUnbrokenWordThatGoesOnAndOnAndOnWithoutAnySpacesToSeeHowTheCardCopesWithOverflowingTextContent" }
+]

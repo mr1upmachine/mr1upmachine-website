@@ -1,18 +1,18 @@
 ---
-import type { HTMLAttributes } from 'astro/types';
+import { isActivePath } from '../lib/nav';
 
-type Props = HTMLAttributes<'a'>;
+interface Props {
+  href: string;
+}
 
-const { href, ...props } = Astro.props;
-const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
-const subpath = pathname.match(/[^/]+/g);
-const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
+const { href } = Astro.props;
+const isActive = isActivePath(href, Astro.url.pathname);
 ---
 
 <a
   href={href}
-  class:list={['inline-block no-underline hover:opacity-85', { 'font-bold underline': isActive }]}
-  {...props}
+  aria-current={isActive ? 'page' : undefined}
+  class:list={['inline-block hover:opacity-85', isActive && 'font-bold underline']}
 >
   <slot />
 </a>

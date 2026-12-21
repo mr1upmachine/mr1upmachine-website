@@ -1,19 +1,15 @@
 ---
-export const prerender = false;
+import PageHeader from '../../components/PageHeader.astro';
 import SiteBase from '../../components/SiteBase.astro';
-// import StreamList from '../../components/StreamList.astro';
 import TwitchMentionText from '../../components/TwitchMentionText.astro';
 ---
 
-<SiteBase>
-  <section class="space-y-6">
-    <h3 class="card text-2xl font-bold py-4">The library of smut</h3>
-
-    <section class="card">
+<SiteBase title="Smut">
+  <div class="space-y-6">
+    <PageHeader title="The library of smut" />
+    <p class="card">
       Nice try. You probably are not <TwitchMentionText text="@saramickle19" /> and shouldn't be
       snooping here.
-    </section>
-  </section>
-
-  <!-- <StreamList kvKey="stream_smut" headerText="The library of smut" defaultSort="text" /> -->
+    </p>
+  </div>
 </SiteBase>

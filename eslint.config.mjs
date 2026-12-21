@@ -6,7 +6,7 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 /** @type {import('eslint').Linter.Config[]} */
 export default [
   {
-    ignores: ['.astro/', '.cloudflare/', 'dist/'],
+    ignores: ['.astro/', '.cloudflare/', 'dist/', 'test-results/', 'playwright-report/'],
   },
   eslint.configs.recommended,
   ...tseslint.configs.strict,

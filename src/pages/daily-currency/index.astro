@@ -1,10 +1,11 @@
 ---
-export const prerender = false;
 import SiteBase from '../../components/SiteBase.astro';
 import StreamList from '../../components/StreamList.astro';
+
+export const prerender = false;
 ---
 
-<SiteBase>
+<SiteBase title="Daily currency">
   <StreamList
     kvKey="stream_daily_currency"
     headerText="Daily currency 🪙"
