@@ -12,11 +12,7 @@ interface Props {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const {
-  title = SITE_TITLE,
-  description = SITE_DESCRIPTION,
-  image = '/blog-placeholder-1.jpg',
-} = Astro.props;
+const { title = SITE_TITLE, description = SITE_DESCRIPTION, image = '/logo.png' } = Astro.props;
 ---
 
 <!-- Global Metadata -->

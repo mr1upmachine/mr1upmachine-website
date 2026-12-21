@@ -188,7 +188,7 @@ export const SUB_COMMANDS = [
   {
     command: 'addcurrency',
     description:
-      'Add a new currency to the list. Must be be a full sentence with the user and amount referenced. Example: "!addcurrency %user% has %currency_count% rings. Don\'t get hit."',
+      'Add a new currency to the list. Must be a full sentence with the user and amount referenced. Example: "!addcurrency %user% has %currency_count% rings. Don\'t get hit."',
     url: '/daily-currency',
   },
   {
@@ -282,27 +282,27 @@ export const MOD_COMMANDS = [
   },
   {
     command: 'delcurrency',
-    description: "Delete a daily currency by it's id",
+    description: 'Delete a daily currency by its id',
     url: '/daily-currency',
   },
   {
     command: 'delpolymorph',
-    description: "Delete a polymorph by it's id",
+    description: 'Delete a polymorph by its id',
     url: '/polymorph',
   },
   {
     command: 'delquote',
-    description: "Delete a quote by it's id",
+    description: 'Delete a quote by its id',
     url: '/quotes',
   },
   {
     command: 'delsmut',
-    description: "Delete a smut entry by it's id",
+    description: 'Delete a smut entry by its id',
     url: '/smut',
   },
   {
     command: 'deltreat',
-    description: "Delete a treat by it's id",
+    description: 'Delete a treat by its id',
     url: '/treats',
   },
   {
@@ -385,8 +385,6 @@ export const MOD_COMMANDS = [
     description: 'Posts & pins the spoiler warning message',
   },
 ];
-
-export const CHANNEL_POINT_REDEEMS = [];
 
 export const TTS_VOICE_SRC_PATTERN = '/tts-demo-{voice}.wav';
 type TtsVoice = string | [string, string];

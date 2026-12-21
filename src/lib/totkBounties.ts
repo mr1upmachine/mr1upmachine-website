@@ -34,7 +34,7 @@ export type BountySnapshot = {
 // icon: FontAwesome fallback when there's no image.
 type TypeStyle = { icon: IconDefinition; color: string; image?: string; invert?: boolean };
 
-export const TYPE_STYLES: Record<string, TypeStyle> = {
+const TYPE_STYLES: Record<string, TypeStyle> = {
   photo: { icon: faCamera, color: '#65a30d', image: '/totk-icons/photo.png' },
   shrine: { icon: faVihara, color: '#0284c7', image: '/totk-icons/shrine.png' },
   lightroot: { icon: faSeedling, color: '#ca8a04', image: '/totk-icons/lightroot.png' },
@@ -44,7 +44,7 @@ export const TYPE_STYLES: Record<string, TypeStyle> = {
   recipe: { icon: faUtensils, color: '#ea580c', image: '/totk-icons/recipe.png', invert: true },
 };
 
-export const DEFAULT_STYLE: TypeStyle = {
+const DEFAULT_STYLE: TypeStyle = {
   icon: faCircle,
   color: '#0f766e',
 };
