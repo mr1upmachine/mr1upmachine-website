@@ -1,5 +1,5 @@
 ---
-import { PLAIN_STAR, starColor, starTop } from '../lib/nightSky';
+import { PLAIN_STAR, moonPath, starColor, starTop } from '../lib/nightSky';
 
 const STAR_COUNT = 200;
 
@@ -15,6 +15,9 @@ const stars = Array.from({ length: STAR_COUNT }, () => {
     twinkleDelay: `${Math.random() * -15}s`,
   };
 });
+
+const MOON_RADIUS = 50;
+const FULL_MOON = moonPath(0.5, MOON_RADIUS);
 ---
 
 <div
@@ -27,8 +30,72 @@ const stars = Array.from({ length: STAR_COUNT }, () => {
       style={{ top, left, width: size, height: size, color, animationDelay: twinkleDelay }}
     />
   ))}
+  <svg class="moon absolute" viewBox="-50 -50 100 100" data-radius={MOON_RADIUS}>
+    <filter id="moon-blur" filterUnits="userSpaceOnUse" x="-150" y="-150" width="300" height="300">
+      <feGaussianBlur stdDeviation="18"></feGaussianBlur>
+    </filter>
+    <path class="glow" d={FULL_MOON} filter="url(#moon-blur)"></path>
+    <circle class="surface" r={MOON_RADIUS}></circle>
+    <circle class="crater" cx="-18" cy="-16" r="8.5"></circle>
+    <circle class="crater" cx="8" cy="12" r="11"></circle>
+    <circle class="crater pale" cx="12" cy="-24" r="5.8"></circle>
+    <circle class="crater pale" cx="-22" cy="18" r="6.9"></circle>
+    <path class="shade"></path>
+  </svg>
 </div>
+<script>
+  import { moonPath, moonPhase } from '../lib/nightSky';
+
+  // Worked out here, as most pages are built once and would keep the moon of that day.
+  const moon = document.querySelector<SVGElement>('.moon');
+  if (moon) {
+    const phase = moonPhase(new Date());
+    const radius = Number(moon.dataset.radius);
+    moon.querySelector('.glow')?.setAttribute('d', moonPath(phase, radius));
+    moon.querySelector('.shade')?.setAttribute('d', moonPath(phase + 0.5, radius));
+    moon.classList.add('drawn');
+  }
+</script>
 <style>
+  /* Keeps to the side, where the page's text leaves room. */
+  .moon {
+    top: 6.5rem;
+    right: 6vw;
+    width: clamp(2.5rem, 5vw, 4.5rem);
+    aspect-ratio: 1;
+    overflow: visible;
+  }
+
+  /* Without scripts the moon stays full. With them, it waits for its phase, so it doesn't flash full first. */
+  @media (scripting: enabled) {
+    .moon:not(.drawn) {
+      visibility: hidden;
+    }
+  }
+
+  .glow {
+    fill: #e2e8f0;
+    opacity: 0.45;
+  }
+
+  .surface {
+    fill: #e4e6eb;
+  }
+
+  .crater {
+    fill: #b9bfca;
+  }
+
+  .crater.pale {
+    fill: #c3c8d2;
+  }
+
+  /* Lets a little through, so the dark side can still be seen. */
+  .shade {
+    fill: #0b1224;
+    opacity: 0.88;
+  }
+
   .star {
     background: currentColor;
     box-shadow: 0 0 10px 2px currentColor;
