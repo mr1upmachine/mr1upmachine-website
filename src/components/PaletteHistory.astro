@@ -1,7 +1,7 @@
 ---
 import { env } from 'cloudflare:workers';
-import { faGift, faTerminal } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Gift, Terminal } from 'lucide';
+import Icon from './Icon.astro';
 import LocalTime from './LocalTime.astro';
 import { twitchUrl } from '../lib/twitch';
 import {
@@ -72,7 +72,7 @@ const palettes = toHistory(
                 aria-label="Copy !setpalette"
                 class="editor-btn editor-btn-icon"
               >
-                <FontAwesomeIcon icon={faTerminal} height="16px" width="16px" aria-hidden="true" />
+                <Icon icon={Terminal} size={16} />
               </button>
               <button
                 type="button"
@@ -80,7 +80,7 @@ const palettes = toHistory(
                 aria-label="Copy for redeem"
                 class="editor-btn editor-btn-icon"
               >
-                <FontAwesomeIcon icon={faGift} height="16px" width="16px" aria-hidden="true" />
+                <Icon icon={Gift} size={16} />
               </button>
             </div>
           </div>
