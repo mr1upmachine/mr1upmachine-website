@@ -51,9 +51,12 @@ const options = ({ size, speed }: PastPalette): [string, string][] =>
     value === undefined ? [] : [[name, String(value)]]
   );
 
+/** What sets it again as the reward's text: its colors, then the size and speed that were given. */
+export const redeemText = (palette: PastPalette): string =>
+  [...palette.colors, ...options(palette).map((pair) => pair.join('='))].join(' ');
+
 /** What sets it again in chat. */
-export const commandText = (palette: PastPalette): string =>
-  ['!setpalette', ...palette.colors, ...options(palette).map((pair) => pair.join('='))].join(' ');
+export const commandText = (palette: PastPalette): string => `!setpalette ${redeemText(palette)}`;
 
 /** Its address in the palette editor. */
 export const editorUrl = (palette: PastPalette): string =>
