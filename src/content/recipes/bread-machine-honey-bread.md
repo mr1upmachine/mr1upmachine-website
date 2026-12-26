@@ -3,6 +3,7 @@ title: Bread Machine Honey Bread
 description: A white bread made with honey for extra sweetness
 pubDate: Mar 23 2025
 author: Zojirushi
+authorType: Organization
 ---
 
 ## Equipment

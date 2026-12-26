@@ -13,6 +13,6 @@ const recipe = Astro.props;
 const { Content } = await render(recipe);
 ---
 
-<Recipe {...recipe.data}>
+<Recipe {...recipe.data} markdown={recipe.body}>
   <Content />
 </Recipe>

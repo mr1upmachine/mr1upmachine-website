@@ -3,6 +3,7 @@ title: Bread Machine Cinnamon Raisin Bread
 description: Bread blended with cinnamon and raisins for a fun snack
 pubDate: Mar 23 2025
 author: Zojirushi
+authorType: Organization
 ---
 
 ## Equipment

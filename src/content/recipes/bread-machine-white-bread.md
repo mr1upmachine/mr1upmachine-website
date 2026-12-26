@@ -3,6 +3,7 @@ title: Bread Machine White Bread
 description: A simple white bread
 pubDate: Mar 23 2025
 author: Zojirushi
+authorType: Organization
 ---
 
 ## Equipment
