@@ -14,12 +14,12 @@ pubDate: 'Dec 26 2026'
 ## Ingredients
 
 - 1 cup canned pumpkin
-- 1 cup white sugar
+- 1 cup granulated sugar
 - ½ cup vegetable oil
 - 1 egg
 - 2 cups all purpose flour
 - 2 tsp baking powder
-- 2 tsp ground cinnamon
+- 2 tsp cinnamon
 - ½ tsp salt
 - 1 tsp baking soda
 - 1 tsp milk

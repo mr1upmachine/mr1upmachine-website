@@ -16,12 +16,12 @@ pubDate: 'Dec 26 2026'
 
 ## Ingredients
 
-- 3 8oz blocks (~750g) full fat cream cheese, room temperature
-- 1 cup superfine sugar (regular white sugar works too)
-- 1¼ cups heavy whipping cream, taken out of the fridge 15 minutes ahead
+- 3 8oz blocks cream cheese
+- 1 cup granulated sugar
+- 1¼ cups heavy whipping cream
 - ¼ cup all purpose flour
-- 1 tsp vanilla bean extract or paste
-- ¾ cup + 1 tbsp lightly whisked eggs, room temperature (~4-5 large eggs, but do measure them)
+- 1 tsp vanilla extract
+- ¾ cup + 1 tbsp eggs (4-5 large)
 
 (Makes 12 servings)
 
@@ -29,16 +29,18 @@ pubDate: 'Dec 26 2026'
 
 ### Prepare the pan
 
-1. Preheat oven to 425F (400F for convection) with the rack in the middle.
-2. Scrunch up 2 16 inch sheets of parchment paper, then press them into the ungreased pan in an "X". Fold the extra down over the rim. It won't sit perfectly, the batter will hold it in place.
+1. Let the cream cheese and eggs come to room temperature. Take the cream out of the fridge 15 minutes before you start.
+2. Preheat oven to 425F (400F for convection) with the rack in the middle.
+3. Scrunch up 2 16 inch sheets of parchment paper, then press them into the ungreased pan in an "X". Fold the extra down over the rim. It won't sit perfectly, the batter will hold it in place.
 
 ### Make the batter
 
 1. Beat the cream cheese in the large bowl on medium speed for 2 minutes until smooth, scraping down the sides as needed.
 2. Add the sugar and beat on low for 10 seconds.
 3. In the medium bowl, whisk the flour with about a quarter of the cream until it's a lump-free paste. Slowly whisk in the rest of the cream, then the vanilla.
-4. With the mixer on low, slowly pour the cream mixture into the cream cheese and beat until just combined.
-5. Still on low, slowly pour in the eggs. Stop as soon as they're incorporated so you don't beat in extra air.
+4. Lightly whisk the eggs, then measure out ¾ cup + 1 tbsp.
+5. With the mixer on low, slowly pour the cream mixture into the cream cheese and beat until just combined.
+6. Still on low, slowly pour in the eggs. Stop as soon as they're incorporated so you don't beat in extra air.
 
 ### Bake and chill
 
