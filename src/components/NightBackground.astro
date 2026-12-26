@@ -1,5 +1,5 @@
 ---
-import { PLAIN_STAR, starColor, starTop } from '../lib/nightSky';
+import { PLAIN_STAR, moonPath, starColor, starTop } from '../lib/nightSky';
 
 const STAR_COUNT = 200;
 
@@ -15,6 +15,24 @@ const stars = Array.from({ length: STAR_COUNT }, () => {
     twinkleDelay: `${Math.random() * -15}s`,
   };
 });
+
+const MOON_RADIUS = 50;
+const FULL_MOON = moonPath(0.5, MOON_RADIUS);
+
+/** The moon's dark plains, roughly where they are on the side we see: x, y, width and height from the middle. */
+const SEAS = [
+  [-35, -9, 10, 20], // Procellarum
+  [-23, -6, 13, 11], // Insularum
+  [-14, -25, 16, 14], // Imbrium
+  [13, -22, 10, 10], // Serenitatis
+  [24, -8, 13, 11], // Tranquillitatis
+  [41, -15, 3.5, 5.5], // Crisium
+  [38, 7, 5, 9], // Fecunditatis
+  [28, 13, 4.5, 5], // Nectaris
+  [-15, 15, 11, 9], // Nubium
+  [-30, 20, 5, 6], // Humorum
+  [0, -41, 17, 2], // Frigoris
+];
 ---
 
 <div
@@ -27,8 +45,121 @@ const stars = Array.from({ length: STAR_COUNT }, () => {
       style={{ top, left, width: size, height: size, color, animationDelay: twinkleDelay }}
     />
   ))}
+  <svg class="moon absolute" viewBox="-50 -50 100 100" data-radius={MOON_RADIUS}>
+    <defs>
+      <clipPath id="moon-disc">
+        <circle r={MOON_RADIUS}></circle>
+      </clipPath>
+      <radialGradient id="moon-limb">
+        <stop offset="60%" stop-opacity="0"></stop>
+        <stop offset="100%" stop-opacity="0.24"></stop>
+      </radialGradient>
+      <radialGradient id="moon-tycho">
+        <stop offset="8%" stop-color="#fffdf8"></stop>
+        <stop offset="18%" stop-color="#fffdf8" stop-opacity="0.5"></stop>
+        <stop offset="100%" stop-color="#fffdf8" stop-opacity="0"></stop>
+      </radialGradient>
+      <filter
+        id="moon-blur"
+        filterUnits="userSpaceOnUse"
+        x="-150"
+        y="-150"
+        width="300"
+        height="300"
+      >
+        <feGaussianBlur stdDeviation="18"></feGaussianBlur>
+      </filter>
+      {/* Makes the edges uneven, then soft. */}
+      <filter id="moon-rough" filterUnits="userSpaceOnUse" x="-60" y="-60" width="120" height="120">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.07"
+          numOctaves="3"
+          seed="4"
+        ></feTurbulence>
+        <feDisplacementMap
+          in="SourceGraphic"
+          scale="14"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        ></feDisplacementMap>
+        <feGaussianBlur stdDeviation="2"></feGaussianBlur>
+      </filter>
+      {/* Doubling the blurred edge makes it fade outward only, so the moon's own edge stays dark. */}
+      <filter id="moon-dusk" filterUnits="userSpaceOnUse" x="-60" y="-60" width="120" height="120">
+        <feGaussianBlur stdDeviation="2"></feGaussianBlur>
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="2"></feFuncA>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+    <path class="glow" d={FULL_MOON} filter="url(#moon-blur)"></path>
+    <g clip-path="url(#moon-disc)">
+      <circle class="surface" r={MOON_RADIUS}></circle>
+      <g class="seas" filter="url(#moon-rough)">
+        {SEAS.map(([cx, cy, rx, ry]) => (
+          <ellipse cx={cx} cy={cy} rx={rx} ry={ry} />
+        ))}
+      </g>
+      {/* The bright crater Tycho, and the paler ground around it. */}
+      <circle cx="-7" cy="34" r="16" fill="url(#moon-tycho)"></circle>
+      <circle r={MOON_RADIUS} fill="url(#moon-limb)"></circle>
+      <path class="shade" filter="url(#moon-dusk)"></path>
+    </g>
+  </svg>
 </div>
+<script>
+  import { moonPath, moonPhase } from '../lib/nightSky';
+
+  // Worked out here, as most pages are built once and would keep the moon of that day.
+  const moon = document.querySelector<SVGElement>('.moon');
+  if (moon) {
+    const phase = moonPhase(new Date());
+    const radius = Number(moon.dataset.radius);
+    moon.querySelector('.glow')?.setAttribute('d', moonPath(phase, radius));
+    moon.querySelector('.shade')?.setAttribute('d', moonPath(phase + 0.5, radius));
+    moon.classList.add('drawn');
+  }
+</script>
 <style>
+  /* Keeps to the side, where the page's text leaves room. */
+  .moon {
+    top: 6.5rem;
+    right: 6vw;
+    width: clamp(1.75rem, 3.5vw, 3rem);
+    aspect-ratio: 1;
+    overflow: visible;
+    /* The filters' default rounds dark colors off, which tints the shade. */
+    color-interpolation-filters: sRGB;
+  }
+
+  /* Without scripts the moon stays full. With them, it waits for its phase, so it doesn't flash full first. */
+  @media (scripting: enabled) {
+    .moon:not(.drawn) {
+      visibility: hidden;
+    }
+  }
+
+  .glow {
+    fill: #e2e8f0;
+    opacity: 0.45;
+  }
+
+  .surface {
+    fill: #e4e1d9;
+  }
+
+  .seas {
+    fill: #85837f;
+    opacity: 0.7;
+  }
+
+  /* Lets a little through, so the dark side can still be seen. */
+  .shade {
+    fill: #0b1224;
+    opacity: 0.88;
+  }
+
   .star {
     background: currentColor;
     box-shadow: 0 0 10px 2px currentColor;
