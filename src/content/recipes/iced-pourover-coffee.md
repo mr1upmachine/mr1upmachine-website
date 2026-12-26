@@ -1,12 +1,12 @@
 ---
-title: 'Japanese Iced Coffee'
-description: 'Pour over coffee brewed hot straight onto ice'
+title: 'Iced Pourover Coffee'
+description: 'Coffee brewed hot straight onto ice'
 pubDate: 'Dec 26 2026'
 ---
 
 ## Equipment
 
-- Pour over dripper and filter
+- Pourover dripper and filter
 - Carafe
 - Kettle
 - Kitchen scale
