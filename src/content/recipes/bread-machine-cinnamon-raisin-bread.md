@@ -3,6 +3,7 @@ title: Bread Machine Cinnamon Raisin Bread
 description: Bread blended with cinnamon and raisins for a fun snack
 pubDate: Mar 23 2025
 author: Zojirushi
+authorType: Organization
 ---
 
 ## Equipment
@@ -21,9 +22,9 @@ The following is for a 2lb loaf. For other sizes, simply adjust the ratio of ing
 - 520g (~4 cups) bread flour
 - 36g (3 tbsp) sugar
 - 8g (2 tbsp) dry milk
-- 10g (2 tbsp) salt
+- 10g (2 tsp) salt
 - 4g (2 tsp) cinnamon
-- 6g (2 tbsp) rapid rise yeast / bread machine yeast
+- 6g (2 tsp) rapid rise yeast / bread machine yeast
 
 ### Mixins
 

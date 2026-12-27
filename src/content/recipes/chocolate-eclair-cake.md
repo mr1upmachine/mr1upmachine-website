@@ -1,6 +1,6 @@
 ---
 title: 'Chocolate Eclair Cake'
-description: 'Lorem ipsum dolor sit amet'
+description: 'No-bake layers of graham crackers and vanilla pudding under a chocolate topping'
 pubDate: 'Mar 16 2025'
 ---
 
@@ -30,7 +30,7 @@ pubDate: 'Mar 16 2025'
 
 ### Prepare the filling
 
-1. Combine dry pudding mix and w½ cups milk; beat until well mixed. Stir in Cool Whip.
+1. Combine dry pudding mix and 2½ cups milk; beat until well mixed. Stir in Cool Whip.
 2. Place a layer of graham crackers in the bottom of a 9x13" dish.
 3. Spread ½ of the pudding mixture over the graham crackers. Repeat with another layer of graham crackers and pudding; then top with a final layer of graham crackers.
 

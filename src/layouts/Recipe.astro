@@ -2,23 +2,30 @@
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import SiteBase from '../components/SiteBase.astro';
+import { recipeJsonLd, scriptJson } from '../lib/recipe';
 
-type Props = CollectionEntry<'recipe'>['data'];
+type Props = CollectionEntry<'recipe'>['data'] & {
+  /** What it was written as, to get the ingredients and steps from. */
+  markdown?: string;
+};
 
-const { title, pubDate, updatedDate, suitableForDiet } = Astro.props;
+const { markdown = '', ...info } = Astro.props;
+const { title, description, author, pubDate, updatedDate } = info;
+const url = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
-<SiteBase title={title}>
-  <article
-    class="prose mx-auto rounded-lg bg-white p-6 shadow-md"
-    itemscope
-    itemtype="https://schema.org/Recipe"
-  >
+<SiteBase title={title} description={description} type="article">
+  <script
+    slot="head"
+    is:inline
+    type="application/ld+json"
+    set:html={scriptJson(recipeJsonLd(info, markdown, url))}
+  />
+  <article class="prose mx-auto rounded-lg bg-white p-6 shadow-md">
     <header class="text-center">
-      <h1 class="mt-0! mb-2! text-4xl font-bold" itemprop="name">
-        {title}
-      </h1>
-      <FormattedDate date={pubDate} itemprop="datePublished" />
+      <h1 class="mt-0! mb-2! text-4xl font-bold">{title}</h1>
+      <FormattedDate date={pubDate} />
+      {author && <div>By {author}</div>}
       {updatedDate && (
         <div class="italic">
           Last updated on <FormattedDate date={updatedDate} />
@@ -29,8 +36,5 @@ const { title, pubDate, updatedDate, suitableForDiet } = Astro.props;
     <div>
       <slot />
     </div>
-    {suitableForDiet && (
-      <meta itemprop="suitableForDiet" content={`https://schema.org/${suitableForDiet}`} />
-    )}
   </article>
 </SiteBase>

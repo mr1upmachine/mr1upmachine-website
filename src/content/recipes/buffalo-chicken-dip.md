@@ -1,6 +1,6 @@
 ---
 title: 'Buffalo Chicken Dip'
-description: 'Lorem ipsum dolor sit amet'
+description: 'Creamy baked chicken dip with hot sauce and ranch'
 pubDate: 'Mar 16 2025'
 ---
 

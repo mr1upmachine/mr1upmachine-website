@@ -1,13 +1,12 @@
 ---
 interface Props {
   date: Date;
-  itemprop?: string; // Optional for schema.org compatibility
 }
 
-const { date, itemprop } = Astro.props;
+const { date } = Astro.props;
 ---
 
-<time datetime={date.toISOString()} itemprop={itemprop}>
+<time datetime={date.toISOString()}>
   {date.toLocaleDateString('en-us', {
     year: 'numeric',
     month: 'short',

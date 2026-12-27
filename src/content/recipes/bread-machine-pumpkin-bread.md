@@ -1,8 +1,9 @@
 ---
 title: Bread Machine Pumpkin Bread
-description: A pumpkin baste bread with optional walnuts mixed in
+description: A pumpkin based bread with optional walnuts mixed in
 pubDate: Mar 23 2025
 author: Zojirushi
+authorType: Organization
 ---
 
 ## Equipment

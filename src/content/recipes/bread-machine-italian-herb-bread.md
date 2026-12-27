@@ -1,6 +1,6 @@
 ---
 title: Bread Machine Italian Herb Bread
-description: A white with lots of Italian herbs for fragrance. Great for dipping in oil.
+description: A white bread with lots of Italian herbs for fragrance. Great for dipping in oil.
 pubDate: Mar 23 2025
 author: Sean
 ---
@@ -18,11 +18,11 @@ The following is for a 2lb loaf. For other sizes, simply adjust the ratio of ing
 - 24g (2 tbsp) olive oil
 - 553g (~4¼ cups) bread flour
 - 36g (3 tbsp) sugar
-- 10g (2 tbsp) salt
+- 10g (2 tsp) salt
 - 3g (1 tbsp) dried oregano
 - 3g (1 tbsp) dried parsley
 - 3g (1 tbsp) dried rosemary
-- 6g (2 tbsp) rapid rise yeast / bread machine yeast
+- 6g (2 tsp) rapid rise yeast / bread machine yeast
 
 ## Steps
 

@@ -8,9 +8,16 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** What the page is, for social previews. */
+  type?: 'website' | 'article';
 }
 
-const { title = SITE_TITLE, description = SITE_DESCRIPTION, image = '/logo.png' } = Astro.props;
+const {
+  title = SITE_TITLE,
+  description = SITE_DESCRIPTION,
+  image = '/logo.png',
+  type = 'website',
+} = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image, Astro.site ?? Astro.url);
@@ -28,7 +35,7 @@ const imageURL = new URL(image, Astro.site ?? Astro.url);
 <meta name="description" content={description} />
 
 <!-- Open Graph -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

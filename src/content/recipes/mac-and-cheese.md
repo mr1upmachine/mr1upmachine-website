@@ -1,6 +1,6 @@
 ---
 title: 'Mac & Cheese'
-description: 'Lorem ipsum dolor sit amet'
+description: 'Creamy stovetop mac and cheese with an optional broiled parmesan topping'
 pubDate: 'Mar 16 2025'
 ---
 
@@ -43,6 +43,5 @@ pubDate: 'Mar 16 2025'
 
 ## Notes
 
--. It’s best if you use two different kinds of cheese in the mac. I prefer using ⅔ cheddar & ⅓ smoked gouda.
-
+- It’s best if you use two different kinds of cheese in the mac. I prefer using ⅔ cheddar & ⅓ smoked gouda.
 - Hot sauce should be something generic like Franks Red Hot, Texas Pete, Cholula, or Valentina

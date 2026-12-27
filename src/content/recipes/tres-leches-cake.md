@@ -1,6 +1,6 @@
 ---
 title: 'Tres Leches Cake'
-description: 'Lorem ipsum dolor sit amet'
+description: 'Yellow cake soaked in three milks, topped with whipped cream, cinnamon and strawberries'
 pubDate: 'Mar 16 2025'
 ---
 
@@ -38,7 +38,7 @@ pubDate: 'Mar 16 2025'
 3. Once the cake has cooled use a fork to poke holes all over the top of the cake.
 4. Slowly pour the milk mixture over the top of the cake, making sure to pour near the edges and all around.
 5. Refrigerate the cake for at least 1 hour or overnight, to allow it to soak up the milk.
-6. After the cake as soaked for at least an hour, whip the heavy cream, sugar and vanilla until stiff peaks. Smooth over the top of the cake.
+6. After the cake has soaked for at least an hour, whip the heavy cream, sugar and vanilla until stiff peaks. Smooth over the top of the cake.
 7. Sprinkle cinnamon & fresh sliced strawberries on top.
 
 ## Notes

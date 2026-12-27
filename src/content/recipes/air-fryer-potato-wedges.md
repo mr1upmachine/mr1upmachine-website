@@ -1,6 +1,6 @@
 ---
 title: 'Air Fryer Potato Wedges'
-description: 'Lorem ipsum dolor sit amet'
+description: 'Crispy potato wedges with paprika, garlic and parsley, and barely any oil'
 pubDate: 'Mar 16 2025'
 ---
 
