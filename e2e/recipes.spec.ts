@@ -52,10 +52,3 @@ test('has the description and author of a recipe', async ({ page }) => {
     author: { '@type': 'Organization', name: 'Zojirushi' },
   });
 });
-
-test('never shows a placeholder description', async ({ request }) => {
-  const pages = await Promise.all(
-    ['/recipes/miso-soup', '/rss.xml'].map(async (path) => (await request.get(path)).text())
-  );
-  pages.forEach((text) => expect(text).not.toMatch(/lorem ipsum/i));
-});

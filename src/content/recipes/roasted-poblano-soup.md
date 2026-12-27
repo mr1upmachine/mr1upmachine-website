@@ -1,6 +1,6 @@
 ---
 title: 'Roasted Poblano Soup'
-description: 'Lorem ipsum dolor sit amet'
+description: 'Blended soup of oven roasted poblano peppers, finished with crema, cilantro and hot sauce'
 pubDate: 'Mar 16 2025'
 ---
 

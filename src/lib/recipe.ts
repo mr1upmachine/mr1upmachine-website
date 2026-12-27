@@ -6,7 +6,6 @@ import {
   LEADING_HEADING,
   LINK,
   LIST_ITEM,
-  PLACEHOLDER,
   SECTION_START,
   WRAPPED_LINE,
 } from './recipePatterns';
@@ -19,17 +18,13 @@ export interface ItemGroup {
 
 export interface RecipeInfo {
   title: string;
-  description?: string;
+  description: string;
   author?: string;
   authorType: 'Person' | 'Organization';
   pubDate: Date;
   updatedDate?: Date;
   suitableForDiet?: string;
 }
-
-/** The description, or nothing if it's only filler. */
-export const withoutPlaceholder = (description: string): string | undefined =>
-  PLACEHOLDER.test(description) ? undefined : description;
 
 const plainText = (markdown: string): string =>
   markdown.replace(LINK, '$1').replace(EMPHASIS, '$2').replace(ESCAPED, '$1').trim();

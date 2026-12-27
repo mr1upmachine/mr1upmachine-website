@@ -1,6 +1,6 @@
 ---
 title: 'Miso Butter Salmon'
-description: 'Lorem ipsum dolor sit amet'
+description: 'Oven baked salmon in a sweet and savory miso butter marinade'
 pubDate: 'Jul 30 2026'
 ---
 

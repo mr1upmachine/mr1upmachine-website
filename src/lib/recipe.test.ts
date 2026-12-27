@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  recipeJsonLd,
-  type RecipeInfo,
-  scriptJson,
-  sectionGroups,
-  withoutPlaceholder,
-} from './recipe';
+import { recipeJsonLd, type RecipeInfo, scriptJson, sectionGroups } from './recipe';
 
 const MARKDOWN = `## Equipment
 
@@ -45,6 +39,7 @@ Just buy one
 
 const INFO: RecipeInfo = {
   title: 'Pie',
+  description: 'Tasty',
   authorType: 'Person',
   pubDate: new Date('2025-03-16T00:00:00Z'),
 };
@@ -53,15 +48,6 @@ const URL = 'https://example.com/recipes/pie/';
 /** As it's read back from the page. */
 const jsonLd = (info: Partial<RecipeInfo> = {}, markdown = MARKDOWN) =>
   JSON.parse(scriptJson(recipeJsonLd({ ...INFO, ...info }, markdown, URL)));
-
-describe('withoutPlaceholder', () => {
-  it.each([
-    ['Lorem ipsum dolor sit amet', undefined],
-    ['A simple white bread', 'A simple white bread'],
-  ])('%j', (description, result) => {
-    expect(withoutPlaceholder(description)).toBe(result);
-  });
-});
 
 describe('sectionGroups', () => {
   it.each([
@@ -89,6 +75,7 @@ describe('recipeJsonLd', () => {
       '@context': 'https://schema.org',
       '@type': 'Recipe',
       name: 'Pie',
+      description: 'Tasty',
       url: URL,
       datePublished: '2025-03-16T00:00:00.000Z',
       recipeIngredient: ['3 tbsp paprika', 'Miso paste', 'cream'],
@@ -105,7 +92,6 @@ describe('recipeJsonLd', () => {
   });
 
   it.each<[Partial<RecipeInfo>, object]>([
-    [{ description: 'Tasty' }, { description: 'Tasty' }],
     [{ author: 'Sean' }, { author: { '@type': 'Person', name: 'Sean' } }],
     [
       { author: 'Zojirushi', authorType: 'Organization' },

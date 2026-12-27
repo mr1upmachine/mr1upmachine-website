@@ -18,7 +18,7 @@ author: Slade
 - ~7-10g molasses
 - 1 egg
 - 1 tsp vanilla
-- 1 tap salt
+- 1 tsp salt
 - ½ tsp baking soda
 - 1-1½ cups (~125-175g) all purpose flour
 - 10oz bag of chocolate chips

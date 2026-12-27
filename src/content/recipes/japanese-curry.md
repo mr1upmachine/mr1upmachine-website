@@ -1,6 +1,6 @@
 ---
 title: 'Japanese Curry'
-description: 'Lorem ipsum dolor sit amet'
+description: 'A big pot of vegetable curry with apples, honey and dark chocolate, plus an optional spicy tofu topping'
 pubDate: 'Mar 16 2025'
 ---
 

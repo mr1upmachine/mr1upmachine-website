@@ -1,6 +1,6 @@
 ---
 title: 'Miso Soup'
-description: 'Lorem ipsum dolor sit amet'
+description: 'Simple miso soup for sipping, made with just three ingredients'
 pubDate: 'Mar 16 2025'
 updatedDate: 'Apr 6 2025'
 ---

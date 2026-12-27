@@ -1,6 +1,6 @@
 ---
 title: 'Cajun Salmon'
-description: 'Lorem ipsum dolor sit amet'
+description: 'Oven baked salmon marinated in a homemade Cajun spice mix'
 pubDate: 'Jul 30 2026'
 ---
 

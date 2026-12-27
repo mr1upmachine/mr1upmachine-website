@@ -19,8 +19,8 @@ The following is for a 2lb loaf. For other sizes, simply adjust the ratio of ing
 - 60g (3 tbsp) honey
 - 35g (2½ tbsp) unsalted butter, softened or mostly melted
 - 553g (~4¼ cups) bread flour
-- 10g (2 tbsp) salt
-- 6g (2 tbsp) rapid rise yeast / bread machine yeast
+- 10g (2 tsp) salt
+- 6g (2 tsp) rapid rise yeast / bread machine yeast
 
 ## Steps
 

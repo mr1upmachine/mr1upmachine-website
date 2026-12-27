@@ -1,6 +1,6 @@
 ---
 title: 'Peanut Butter Pie'
-description: 'Lorem ipsum dolor sit amet'
+description: 'No-bake peanut butter and cream cheese pie with chocolate chips'
 pubDate: 'Mar 16 2025'
 ---
 

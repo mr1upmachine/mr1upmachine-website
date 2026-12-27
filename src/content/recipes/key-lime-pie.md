@@ -1,6 +1,6 @@
 ---
 title: 'Key Lime Pie'
-description: 'Lorem ipsum dolor sit amet'
+description: 'Simple key lime pie in a premade graham cracker crust'
 pubDate: 'Jun 3 2026'
 ---
 

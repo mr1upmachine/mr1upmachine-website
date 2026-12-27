@@ -1,7 +1,7 @@
 import { glob } from 'astro/loaders';
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
-import { withoutPlaceholder } from './lib/recipe';
+import { PLACEHOLDER } from './lib/recipePatterns';
 
 const recipe = defineCollection({
   // Load Markdown and MDX files in the `src/content/recipes/` directory.
@@ -9,8 +9,10 @@ const recipe = defineCollection({
   // Type-check frontmatter using a schema
   schema: z.object({
     title: z.string(),
-    // Filler counts as not having one, so it isn't shown anywhere
-    description: z.string().transform(withoutPlaceholder),
+    // Search results and social previews show it, so filler fails the build
+    description: z
+      .string()
+      .refine((text) => !PLACEHOLDER.test(text), 'Needs a real description, not filler'),
     author: z.string().optional(),
     authorType: z.enum(['Person', 'Organization']).default('Person'),
     // Transform string to Date object

@@ -1,6 +1,6 @@
 ---
 title: Beef Stew
-description: Lorem ipsum
+description: 'Beef, potatoes and carrots simmered low and slow in red wine'
 pubDate: Mar 22 2025
 author: Zee
 ---
@@ -45,4 +45,4 @@ author: Zee
 11. This step takes about 2 hours, but you're trying to reduce the alcohol in the wine.  Adjust heat as necessary.
 12. Once successfully reduced, you may add the potatoes and carrots.
 13. Continue cooking on low-medium for about an hour, again, stirring occasionally.  The potatoes must not melt due to heat, but must be firm by completion.
-14. Once the potatoes and carrots are able to be cut through nicely with a work, it's done!
+14. Once the potatoes and carrots are able to be cut through nicely with a fork, it's done!
