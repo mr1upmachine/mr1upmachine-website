@@ -21,10 +21,11 @@ pubDate: 'Jul 30 2026'
 - 1½ tbsp soy sauce
 - 2 tbsp butter
 - salmon fillet
+- lemon juice
 
 ## Steps
 
-1. Put all ingredients except salmon in the pot and cook on medium / low to reduce. Let cool a bit.
+1. Put all ingredients except salmon and lemon juice in the pot and cook on medium / low to reduce. Let cool a bit.
 2. Make sure salmon is bone free and cut into fillets
 3. Pour the salmon and the marinade in a bowl and let it sit for at least 2 hours in the fridge. Make sure to cover all pieces
 4. Preheat oven to 375
