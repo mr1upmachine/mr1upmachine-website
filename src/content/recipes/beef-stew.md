@@ -20,7 +20,7 @@ author: Zee
 - 3 cups red wine (Hierarchy of best to worst for this recipe is Pinot Noir > Merlot > Cabernet Sauvignon)
 - 2 cups water
 - 1 6oz can tomato paste
-- ½ ketchup
+- ½ cup ketchup
 - ½ cup balsamic vinegar
 - 2 tbsp rosemary
 - flour (Enough to coat the beef chunks in flour and pan sear them)
