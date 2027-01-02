@@ -10,6 +10,8 @@ export interface PaletteEntry {
   /** Tile size and speed, when they were given. */
   size?: number | string;
   speed?: number | string;
+  /** The game it belongs to, for a game palette. */
+  game?: string;
 }
 
 export interface PastPalette {
@@ -19,6 +21,7 @@ export interface PastPalette {
   colors: readonly string[];
   size?: number;
   speed?: number;
+  game?: string;
 }
 
 const toNumber = (value: number | string | undefined): number | undefined =>
@@ -26,13 +29,22 @@ const toNumber = (value: number | string | undefined): number | undefined =>
     ? undefined
     : Number(value);
 
-const toPalette = ({ id, timestamp, username, text, size, speed }: PaletteEntry): PastPalette => ({
+const toPalette = ({
+  id,
+  timestamp,
+  username,
+  text,
+  size,
+  speed,
+  game,
+}: PaletteEntry): PastPalette => ({
   id,
   timestamp,
   username,
   colors: text.split(',').map((color) => color.trim().toLowerCase()),
   size: toNumber(size),
   speed: toNumber(speed),
+  game,
 });
 
 const isReadable = ({ colors, timestamp }: PastPalette): boolean =>
@@ -44,6 +56,13 @@ export const toHistory = (entries: readonly PaletteEntry[]): PastPalette[] =>
     .map(toPalette)
     .filter(isReadable)
     .toSorted((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
+
+/** The palettes of games, by the game's name. */
+export const toGamePalettes = (entries: readonly PaletteEntry[]): PastPalette[] =>
+  entries
+    .map(toPalette)
+    .filter((palette) => palette.game && isReadable(palette))
+    .toSorted((a, b) => (a.game ?? '').localeCompare(b.game ?? ''));
 
 /** Size and speed that were given, as [name, value]. */
 const options = ({ size, speed }: PastPalette): [string, string][] =>

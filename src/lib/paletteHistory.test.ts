@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { commandText, editorUrl, redeemText, toHistory, type PastPalette } from './paletteHistory';
+import {
+  commandText,
+  editorUrl,
+  redeemText,
+  toGamePalettes,
+  toHistory,
+  type PastPalette,
+} from './paletteHistory';
 
 const entry = (text: string, rest = {}) => ({
   timestamp: '2025-01-01T00:00:00.000Z',
@@ -55,6 +62,23 @@ describe('toHistory', () => {
       entry('ff0000,0000ff', { id: 2, timestamp: '2025-02-01T00:00:00.000Z' }),
     ]);
     expect(history.map((palette) => palette.id)).toEqual([3, 2, 1]);
+  });
+});
+
+describe('toGamePalettes', () => {
+  it('sorts by game', () => {
+    const palettes = toGamePalettes(
+      ['TOEM', 'Celeste', 'Pikmin'].map((game) => entry('ff0000,0000ff', { game }))
+    );
+    expect(palettes.map(({ game }) => game)).toEqual(['Celeste', 'Pikmin', 'TOEM']);
+  });
+
+  it.each([
+    ['no game', entry('ff0000,0000ff')],
+    ['an empty game', entry('ff0000,0000ff', { game: '' })],
+    ['colors that cannot be read', entry('nope', { game: 'TOEM' })],
+  ])('leaves out an entry with %s', (_, bad) => {
+    expect(toGamePalettes([bad])).toEqual([]);
   });
 });
 
