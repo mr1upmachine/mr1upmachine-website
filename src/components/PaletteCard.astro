@@ -1,0 +1,70 @@
+---
+import { Gift, Terminal } from 'lucide';
+import Icon from './Icon.astro';
+import LocalTime from './LocalTime.astro';
+import { twitchUrl } from '../lib/twitch';
+import { commandText, editorUrl, redeemText, type PastPalette } from '../lib/paletteHistory';
+import { tileGrid } from '../lib/paletteTiles';
+
+interface Props {
+  palette: PastPalette;
+}
+
+const { palette } = Astro.props;
+const grid = tileGrid(palette.size);
+---
+
+<li class="card flex flex-col gap-2">
+  <a
+    href={editorUrl(palette)}
+    aria-label={`Open ${palette.colors.map((color) => `#${color}`).join(', ')} in the palette editor`}
+    class="relative block aspect-video overflow-hidden rounded-md hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+  >
+    <canvas
+      width={grid.columns}
+      height={grid.rows}
+      data-colors={palette.colors.join(',')}
+      class="absolute top-1/2 left-1/2 max-w-none -translate-1/2 [image-rendering:pixelated]"
+      style={{ width: `${grid.width}%`, height: `${grid.height}%` }}
+    />
+  </a>
+  {palette.game && <h4 class="font-bold wrap-anywhere">{palette.game}</h4>}
+  <p class="font-mono text-xs wrap-anywhere text-neutral-500">
+    {palette.colors.map((color) => `#${color}`).join(' ')}
+  </p>
+  <div class="mt-auto flex items-end justify-between gap-2 text-neutral-500">
+    <div class="min-w-0">
+      {palette.username && (
+        <a
+          class="link-subtitle block truncate text-sm"
+          href={twitchUrl(palette.username)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          @{palette.username}
+        </a>
+      )}
+      <span class="block text-xs">
+        <LocalTime iso={palette.timestamp} />
+      </span>
+    </div>
+    <div class="flex shrink-0 gap-2">
+      <button
+        type="button"
+        data-copy={commandText(palette)}
+        aria-label="Copy !setpalette"
+        class="editor-btn editor-btn-icon"
+      >
+        <Icon icon={Terminal} size={16} />
+      </button>
+      <button
+        type="button"
+        data-copy={redeemText(palette)}
+        aria-label="Copy for redeem"
+        class="editor-btn editor-btn-icon"
+      >
+        <Icon icon={Gift} size={16} />
+      </button>
+    </div>
+  </div>
+</li>

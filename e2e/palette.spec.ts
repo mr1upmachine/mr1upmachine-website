@@ -128,13 +128,22 @@ test('copies the command and the redeem text', async ({ page, context }) => {
   expect(await clipboard()).toBe('ff0000 0000ff size=80 speed=2');
 });
 
-test('lists the past palettes that can be read, newest first', async ({ page }) => {
+test('lists the manually set palettes that can be read, newest first', async ({ page }) => {
   await page.goto('/palette');
-  const past = page.locator('#past-palettes li');
+  const past = page.getByRole('region', { name: 'Manually set palettes' }).getByRole('listitem');
   await expect(past).toHaveCount(2);
   await expect(past.nth(0)).toContainText('#ff5e5b #ffb400 #3a0ca3');
   await expect(past.nth(0)).toContainText('@aardvark_andy');
   await expect(past.nth(1)).toContainText('#ff0000 #0000ff');
+});
+
+test('lists the game palettes by game, apart from the ones set by hand', async ({ page }) => {
+  await page.goto('/palette');
+  const games = page.getByRole('region', { name: 'Game palettes' }).getByRole('listitem');
+  await expect(games).toHaveCount(2);
+  await expect(games.nth(0)).toContainText('Celeste');
+  await expect(games.nth(0)).toContainText('#5bcefa #f5a9b8 #ffffff');
+  await expect(games.nth(1)).toContainText('TOEM');
 });
 
 test('opens a past palette in the editor', async ({ page }) => {
@@ -168,7 +177,7 @@ for (const [name, copied] of [
   test(`copies a past palette with "${name}"`, async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/palette');
-    const past = page.locator('#past-palettes li').nth(1);
+    const past = page.locator('#set-palettes li').nth(1);
     await past.getByRole('button', { name }).click();
     await expect(past.getByRole('button', { name: 'Copied!' })).toHaveText('\u2713');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(copied);
